@@ -52,14 +52,14 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 - App Store Connect: product `6853766831`, English and Hindi, base country United States. Draft: a review screenshot is missing.
 - **Prices (approved by the owner, 2026-12-30).** No launch discount. The app shows only the store's own price text; never write a price in code, listing text or screenshots.
 
-| Country | App Store (saved and read back 2026-12-30) | Google Play (to enter) |
+| Country | App Store (saved and read back 2026-12-30) | Google Play (saved and read back 2026-12-30) |
 |---|---|---|
 | United States | USD 2.99, base | USD 2.99, base |
 | India | INR 99, by hand | INR 99, by hand |
 | UK, euro countries, Canada | GBP 2.99, EUR 2.99, CAD 3.99, automatic | the same, by hand |
 | Australia, UAE, Singapore | AUD 4.99, AED 12.99, SGD 3.98, automatic | the same, by hand |
 | Pakistan, Indonesia, Brazil | PKR 300, IDR 19,000, BRL 9.90, by hand | the same, by hand |
-| Nepal | USD 0.99, by hand | about USD 0.99, in the currency Play shows |
+| Nepal | USD 0.99, by hand | USD 0.99, by hand (Play uses USD there) |
 | Bangladesh | no App Store | BDT 120, by hand |
 | Everywhere else | automatic from USD 2.99 | converted from USD 2.99 |
 
@@ -70,7 +70,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
     but says the package name was not found; Google can take up to 36 hours. Press "Check again" on the Play app page after that.
   - App Store side of RevenueCat (2026-12-30): app `appb44c8c8dbc`, in-app purchase key `9AR2X9H4QH` (shared with Radix and Nautanki, "Valid credentials"), product `proddf5b0b39dc`,
     attached to `no_ads` and to the `default` offering. The public iPhone key is in `app.json`, so the offer is on for iPhone.
-  - The Play product: Play needs an uploaded bundle with billing first.
+  - The Play product `aglanumber_remove_ads` (2026-12-30): saved as a draft with purchase option `buy` (backwards compatible), all prices below read back exactly. Press Activate before the first test purchase.
+    Play's bulk price tool adds tax and rounds: use it only for the base price, then edit each country in its own row.
   - Privacy page: branch `privacy/agla-number-remove-ads` of tejasnafde.github.io (purchase, crash reports, usage events). The owner merges it, before the release.
   - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
   - Content rating form: the in-app purchases answer is Yes (the owner fills it in).
@@ -88,7 +89,8 @@ Then:
 - iPad check by hand: `docs/ipad-hand-check.md` (there is no iPhone to test on).
 - Join game (QR code and typed code) comes in the first update after this release, not in it (owner, 2026-12-30).
 - The repository is public (`tejasnafde/agla-number`): run gitleaks before every push; logs and artifacts are public too.
-- Store bundle with the remove-ads code, built by the shared GitHub Actions workflow (wait for it; no EAS, nothing on dock), signed on the Mac: sign, `greenlight playscan --aab`, upload as a draft internal release. `a4b9704.aab` is too old.
+- **Internal release 1 (1.0.0) is a draft** in Play (2026-12-30): commit `2e7b5ae`, version code 1, signed on the Mac, `greenlight playscan` clean, not rolled out. Its Licences page lacks the newest packages;
+  the next build (version code 2) has them. Files over 50 MB: Playwright refuses them over CDP, use `DOM.setFileInputFiles` with the local path.
 - **iPhone comes out together with Android** (owner, 2026-12-29). Build with a copy of Nautanki's iPhone workflow; the signing files go only in a `release` environment, `main` only,
   with the owner's approval on each run. All answers are ready in `app-store-answers.md`; App Privacy goes out with the telemetry. Review contact and notes are in the draft.
 - Ticket codes across phones: `ticketSum()` in `src/logic.ts` covers 576 tickets, stored sum `2fa90b77`. The test checks it; a long press on the version line in Settings checks it on the phone.
