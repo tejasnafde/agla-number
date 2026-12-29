@@ -88,10 +88,20 @@ export function Call() {
   useEffect(() => { void ScreenOrientation.lockAsync(room ? ScreenOrientation.OrientationLock.LANDSCAPE : ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, [room]);
   useEffect(() => { Animated.timing(bv, { toValue: board ? 1 : 0, duration: 420, easing: OUT, useNativeDriver: true }).start(); }, [board, bv]);
 
+  /** Something interrupted a coin in the air: drop its sound and show the saved number at once. */
+  const settle = useCallback(() => {
+    hush();
+    if (!busy.current) return;
+    timers.current.forEach(clearTimeout); timers.current = [];
+    busy.current = false;
+    const out = called();
+    setLeaving(null); setFresh(false); setCoin(out.at(-1) ?? null); setHung(out.length); setSeen(out.length); words.setValue(1);
+  }, [words]);
   const next = useCallback(() => {
-    if (busy.current) return;
+    const now = useApp.getState();
+    if (busy.current || now.pending || now.route !== 'call' || AppState.currentState !== 'active') return;
     const old = called().at(-1) ?? null, first = old === null, n = draw(); // saved before it is shown or spoken
-    if (n === null) return;
+    if (n === null) { if (now.s.mode === 'auto') setPaused(true); return; } // could not be saved: nothing was called
     busy.current = true;
     const total = called().length, later = (ms: number, f: () => void) => timers.current.push(setTimeout(f, ms));
     timers.current = [];
@@ -127,9 +137,9 @@ export function Call() {
   }, [auto, seen, s.speed, next]);
   // A phone call or a locked screen pauses the game; it opens again on the same number.
   useEffect(() => {
-    const sub = AppState.addEventListener('change', (a) => { if (a !== 'active') { hush(); if (useApp.getState().s.mode === 'auto' && called().length) setPaused(true); } });
+    const sub = AppState.addEventListener('change', (a) => { if (a !== 'active') { settle(); if (useApp.getState().s.mode === 'auto' && called().length) setPaused(true); } });
     return () => sub.remove();
-  }, []);
+  }, [settle]);
 
   if (!game) return null;
   const out = game.order.slice(0, seen), last = out.at(-1), wordOf = (n: number) => (s.lang === 'en' ? [en(n)] : s.lang === 'hi' ? [HI[n - 1]] : [en(n), HI[n - 1]]);
@@ -141,13 +151,13 @@ export function Call() {
   const mini = small ? 76 : 98, showBoard = board && !land;
   const [label, sub] = idx >= 90 ? [t('allDone'), t('seeWinners')] : paused ? [t('carryOn')] : s.mode === 'auto' && idx ? [t('pause'), left ? t('nextIn', { n: left }) : t('calling')] : [t(idx ? 'next' : 'firstNumber')];
   const onBag = () => {
-    if (busy.current) return;
+    if (busy.current && !(s.mode === 'auto' && !paused)) return;
     if (idx >= 90) return finish();
     if (paused) { setNote(false); return setPaused(false); }
-    if (s.mode === 'auto' && idx) { hush(); return setPaused(true); }
+    if (s.mode === 'auto' && idx) { settle(); return setPaused(true); }
     next();
   };
-  const onClaim = () => { if (idx < 4) return notify(t('tooEarly')); if (s.mode === 'auto') setPaused(true); go('claim'); };
+  const onClaim = () => { if (idx < 4) return notify(t('tooEarly')); settle(); if (s.mode === 'auto') setPaused(true); go('claim'); };
   const again = () => { if (last) sayNumber(last); else notify(t('noNumber')); };
   const bag = <Bag width={land ? 196 : Math.min(W - 40 - 164 + 16, 236)} hues={HALDI_BAG} label={label} sub={sub} onPress={onBag} fill={1 - 0.16 * (seen / 90)} done={sewn} shake={shake} size={small ? 17 : 19} />;
   const stage = (
@@ -159,16 +169,16 @@ export function Call() {
           {coin ? <Coin key={coin} n={coin} c={c} fresh={fresh} room={land} from={land ? area.h * 0.6 : area.h - 60} /> : null}
         </Animated.View>
       ) : null}
-      {!coin && !leaving && idx === 0 && !land ? (
+      {!coin && !leaving && idx === 0 && !land && !showBoard ? (
         <View style={{ position: 'absolute', top: 0, bottom: 0, left: 24, right: 24, justifyContent: 'center' }}><T num size={small ? 34 : 42} center color={C.ivory}>{t('all90')}</T><T size={18} center color={C.ivory} style={{ marginTop: 8 }}>{t('ready')}</T></View>
       ) : null}
-      {last && c && !land && !note ? (
+      {last && c && !land && (!note || showBoard) ? (
         <Animated.View pointerEvents="none" accessibilityLiveRegion="polite" style={showBoard ? { position: 'absolute', left: mini + 28, right: 12, top: 0, height: mini, justifyContent: 'center', opacity: words } : { position: 'absolute', left: 12, right: 12, top: c + (small ? 2 : 8), opacity: words, transform: [{ translateY: words.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }}>
           {(paused && !showBoard ? [t('paused')] : wordOf(last)).map((x) => <T key={x} num size={showBoard ? 24 : small ? 23 : 32} lh={1.2} center={!showBoard} color={C.ivory} numberOfLines={1} adjustsFontSizeToFit>{x}</T>)}
           {showBoard ? null : <T size={small ? 15 : 18} center color={C.ivory} numberOfLines={1}>{paused ? t('lastNumber', { n: wordOf(last)[0] }) : nick}</T>}
         </Animated.View>
       ) : null}
-      {note && c && !land ? (
+      {note && c && !land && !showBoard ? (
         <View style={{ position: 'absolute', left: 16, right: 16, top: c + 8, backgroundColor: C.ivory, borderRadius: 18, padding: 12 }}><T num size={23} center>{t('welcome')}</T><T w={6} size={16} center>{t('nothingLost', { n: idx })}</T></View>
       ) : null}
       {showBoard ? <Board out={out} w={area.w} h={area.h - mini - 12} top={mini + 10} /> : null}
@@ -211,7 +221,7 @@ export function Call() {
   return (
     <View style={{ flex: 1, backgroundColor: bg, paddingTop: ins.top }}>
       <View style={{ height: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10 }}>
-        <Tap label={t('menu')} onPress={() => { if (s.mode === 'auto' && idx) setPaused(true); setSheet('menu'); }} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name="menu" size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t('menu')}</T></Tap>
+        <Tap label={t('menu')} onPress={() => { settle(); if (s.mode === 'auto' && idx) setPaused(true); setSheet('menu'); }} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name="menu" size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t('menu')}</T></Tap>
         <T w={6} size={16} color={C.ivory} numberOfLines={1}><T num size={24} color={C.ivory}>{seen}</T> {t('ofCalled')}</T>
         <Tap label={t(board ? 'number' : 'board')} onPress={() => setBoard(!board)} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name={board ? 'coin' : 'board'} size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t(board ? 'number' : 'board')}</T></Tap>
       </View>

@@ -1,11 +1,11 @@
 // The bag is the call button. Its sewn label says what a tap does.
 import React from 'react';
 import { Animated, View } from 'react-native';
-import { BagArt, HALDI_BAG, Stitch } from '../draw';
+import { BagArt, Stitch, type Cloth } from '../draw';
 import { C } from '../theme';
 import { T, Tap } from '../ui';
 
-export function Bag({ width, hues, label, sub, onPress, fill = 1, done = 0, shake, size = 20 }: { width: number; hues: typeof HALDI_BAG; label: string; sub?: string; onPress: () => void; fill?: number; done?: number; shake?: Animated.Value; size?: number }) {
+export function Bag({ width, hues, label, sub, onPress, fill = 1, done = 0, shake, size = 20 }: { width: number; hues: Cloth; label: string; sub?: string; onPress: () => void; fill?: number; done?: number; shake?: Animated.Value; size?: number }) {
   const h = (width * 206) / 260, tw = Math.round(width * 0.7), th = Math.round(h * 0.38);
   const move = shake ? [{ rotate: shake.interpolate({ inputRange: [0, 0.2, 0.45, 0.7, 1], outputRange: ['0deg', '-3deg', '3deg', '-2deg', '0deg'] }) }, { scaleY: shake.interpolate({ inputRange: [0, 0.2, 0.45, 1], outputRange: [1, 0.97, 1.04, 1] }) }] : [];
   return (

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HI, NICK, WINS, WORDS, afterGame, calledIn, cellsFor, checkClaim, clipsFor, en, makeSheet, newGame, nextPlayer, rng, ticketFor, tidyCode, validGame } from './logic';
+import { readFileSync } from 'node:fs';
+import { HI, NICK, WINS, WORDS, afterGame, calledIn, cellsFor, checkClaim, clipsFor, en, fixedClip, makeSheet, newGame, nextPlayer, rng, ticketFor, tidyCode, validGame } from './logic';
 
 describe('tickets', () => {
   it('follows the rules on every sheet the app can make', () => {
@@ -83,5 +84,16 @@ describe('words and rules', () => {
     const asks = Array.from({ length: 60 }, (_, i) => i + 1).filter((n) => afterGame(n, false) === 'review');
     expect(asks).toEqual([3, 15]);
     expect(afterGame(3, true)).toBe('ad');
+  });
+});
+
+describe('voices', () => {
+  // Read as text: the clip list uses require(), which only the app bundler understands.
+  const src = readFileSync(new URL('./voices/index.ts', import.meta.url), 'utf8').split("{ id: '").slice(1);
+  it('has every clip the game can ask for, for every caller', () => {
+    const want = new Set<string>([...(['start', 'empty', ...WINS] as const).flatMap((k) => [fixedClip(k, 'en'), fixedClip(k, 'hi')])]);
+    for (let n = 1; n <= 90; n++) for (const lang of ['both', 'en', 'hi'] as const) for (const nick of [true, false]) for (const digits of [true, false]) clipsFor(n, { lang, nick, digits }).forEach((c) => want.add(c));
+    expect(src.length).toBe(4);
+    for (const voice of src) expect([...want].filter((c) => !voice.includes(`'${c}': `))).toEqual([]);
   });
 });

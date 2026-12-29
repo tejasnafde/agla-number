@@ -4,7 +4,7 @@ import { Animated, Easing, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Haar, Icon } from '../draw';
 import { t, winHow, winName, type Key } from '../i18n';
-import { NEED, WINS, checkClaim, fixedClip, ticketFor, type WinKey } from '../logic';
+import { NEED, WINS, checkClaim, finishedBy, fixedClip, ticketFor, type WinKey } from '../logic';
 import { buzz, sfx, speak, type Sfx } from '../sound';
 import { award, called, finish, notify, setPaused, setWon, useApp } from '../store';
 import { C } from '../theme';
@@ -51,7 +51,7 @@ export function Who() {
 export function Check() {
   const { k = 'top', i = 0 } = useApp((x) => x.arg), go = useApp((x) => x.go), p = useApp((x) => x.s.players[i]), small = useSmall();
   const v = useRef(p ? checkClaim(k, ticketFor(p.code)!, called()) : null).current;
-  const out = new Set(called()), list = !v ? [] : k === 'early' ? v.cells.filter((n) => out.has(n)).slice(0, 5) : v.cells;
+  const out = new Set(called()), list = !v ? [] : k === 'early' ? called().filter((n) => v.cells.includes(n)).slice(0, 5) : v.cells;
   const [shown, setShown] = useState(0), nope = useRef(new Animated.Value(0)).current;
   const total = list.length + 1; // the last step is the verdict
   useEffect(() => {
@@ -82,7 +82,7 @@ export function Check() {
         <>
           <Rise delay={0} style={{ marginTop: small ? 12 : 20 }}><View accessibilityLiveRegion="assertive"><T num size={small ? 38 : 50} lh={1.12} color={C.ivory}>{t(v.ok ? 'yesWin' : 'notYet')}</T><T size={small ? 18 : 21} color={C.ivory} style={{ marginTop: 6 }}>{text}</T></View></Rise>
           <View style={{ marginTop: 'auto', gap: 10 }}>
-            {v.ok ? <><Btn kind="pale" label={t(ago ? 'allow' : 'celebrate')} onPress={() => award({ k, name: p.name, n: v.completedOn })} /><Btn kind="line" color={C.ivory} label={t(ago ? 'tooLate' : 'another')} onPress={() => (ago ? toCall() : go('who', { k }))} /></>
+            {v.ok ? <><Btn kind="pale" label={t(ago ? 'allow' : 'celebrate')} onPress={() => { if (!award({ k, name: p.name, n: v.completedOn, code: p.code })) notify(t('wonAlready')); }} /><Btn kind="line" color={C.ivory} label={t(ago ? 'tooLate' : 'another')} onPress={() => (ago ? toCall() : go('who', { k }))} /></>
               : <><Btn kind="pale" label={t('backCalling')} onPress={toCall} /><Btn kind="line" color={C.ivory} label={t('another')} onPress={() => go('who', { k })} /></>}
           </View>
         </>
@@ -95,8 +95,7 @@ export function Check() {
 export function Paper() {
   const k = useApp((x) => x.arg.k) ?? 'top', go = useApp((x) => x.go), { width, height } = useWindowDimensions(), ins = useSafeAreaInsets();
   const [picks, setPicks] = useState<number[]>([]);
-  const c = called(), out = new Set(c), bad = picks.filter((n) => !out.has(n)), full = picks.length >= NEED[k] && !bad.length;
-  const last = full ? c[Math.max(...picks.map((n) => c.indexOf(n)))] : null;
+  const c = called(), out = new Set(c), bad = picks.filter((n) => !out.has(n)), last = finishedBy(k, picks, c), full = last !== null;
   const hint = `paper${k[0].toUpperCase()}${k.slice(1)}` as Key;
   const text = bad.length ? t(bad.length > 1 ? 'areLeft' : 'isLeft', { n: bad.join(', ') }) : full ? t('allTapped', { n: NEED[k], last: last! }) : picks.length ? t('someTapped', { n: picks.length, m: NEED[k] }) : t(hint);
   const h = Math.max(28, Math.min(46, (height - ins.top - ins.bottom - 268) / 11)), w = (width - 24) / 9;
@@ -124,7 +123,7 @@ export function Paper() {
       </View>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 'auto' }}>
         <Btn style={{ flex: 1 }} kind="line" color={C.ivory} label={t('notYet')} onPress={toCall} />
-        <Btn style={{ flex: 1 }} kind="pale" label={t('theyHave')} onPress={() => (bad.length ? notify(t('stillIn')) : award({ k, name: '', n: last }, true))} />
+        <Btn style={{ flex: 1 }} kind="pale" label={t('theyHave')} onPress={() => (bad.length ? notify(t('stillIn')) : c.length < NEED[k] ? notify(t('tooFew', { n: c.length, m: NEED[k] })) : void award({ k, name: '', n: last }, true))} />
       </View>
     </Screen>
   );

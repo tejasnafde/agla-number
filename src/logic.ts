@@ -2,7 +2,7 @@
 // Ported from design/screens.html. Changing rng, mix, WORDS or makeSheet changes every ticket code already shared.
 export type Ticket = number[][]; // 3 rows of 9, 0 for a blank
 export type WinKey = 'early' | 'corners' | 'top' | 'middle' | 'bottom' | 'full';
-export interface Win { k: WinKey; name: string; n: number | null }
+export interface Win { k: WinKey; name: string; n: number | null; /** The ticket, when it was made in the app. */ code?: string }
 export interface Game { order: number[]; idx: number; won: Win[]; over: boolean }
 export interface Player { name: string; code: string; late: number }
 
@@ -98,6 +98,14 @@ export function checkClaim(k: WinKey, t: Ticket, called: readonly number[]): Che
   const hits = at.filter((i) => i >= 0).sort((a, b) => a - b), ok = hits.length >= need, i = ok ? hits[need - 1] : -1;
   return { ok, cells, missing: cells.filter((_, j) => at[j] < 0), short: Math.max(0, need - hits.length), completedOn: ok ? called[i] : null, ago: ok ? called.length - 1 - i : null };
 }
+
+/** The number that finished a claim, from the numbers a host tapped on a paper ticket. Null until there are enough. */
+export function finishedBy(k: WinKey, picks: readonly number[], called: readonly number[]): number | null {
+  const at = picks.map((n) => called.indexOf(n)).sort((a, b) => a - b);
+  return at.length >= NEED[k] && at[0] >= 0 ? called[at[NEED[k] - 1]] : null;
+}
+/** One ticket wins a prize once. Different tickets may share it. */
+export const alreadyWon = (won: readonly Win[], k: WinKey, code?: string): boolean => !!code && won.some((w) => w.k === k && w.code === code);
 
 /* ---- what is spoken ---- */
 export type Lang = 'both' | 'en' | 'hi';

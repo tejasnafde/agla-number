@@ -10,10 +10,12 @@ export function getJSON<T>(key: string, fallback: T): T {
   }
 }
 
-export function setJSON(key: string, value: unknown): void {
+/** False when the phone refused to save. */
+export function setJSON(key: string, value: unknown): boolean {
   try {
     Storage.setItemSync(key, JSON.stringify(value));
+    return true;
   } catch {
-    // storage full or unavailable: the value stays in memory for this session
+    return false; // storage full or unavailable
   }
 }

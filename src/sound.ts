@@ -31,7 +31,7 @@ export function buzz(kind: 'light' | 'medium' | 'success' | 'error'): void {
 
 let queue: AudioPlayer[] = [];
 export const talking = (): boolean => queue.length > 0;
-function drop(p: AudioPlayer): void { try { p.pause(); p.remove(); } catch { /* already gone */ } }
+function drop(p: AudioPlayer): void { try { p.pause(); p.remove(); p.release(); } catch { /* already gone */ } }
 export function hush(): void { const q = queue; queue = []; q.forEach(drop); }
 /** Plays the clips one after another. A new call cuts off the old one. */
 export function speak(voiceId: string, ids: string[]): void {
@@ -39,8 +39,8 @@ export function speak(voiceId: string, ids: string[]): void {
   const clips = (VOICES.find((v) => v.id === voiceId) ?? VOICES[0])?.clips ?? {};
   try {
     mode();
-    const mine = ids.filter((id) => clips[id] != null).map((id) => createAudioPlayer(clips[id]));
-    queue = mine;
+    const mine: AudioPlayer[] = (queue = []);
+    for (const id of ids) if (clips[id] != null) mine.push(createAudioPlayer(clips[id]));
     mine.forEach((p) => p.addListener('playbackStatusUpdate', (s) => {
       if (!s.didJustFinish || queue[0] !== p) return;
       queue = queue.slice(1);
@@ -48,5 +48,5 @@ export function speak(voiceId: string, ids: string[]): void {
       queue[0]?.play();
     }));
     mine[0]?.play();
-  } catch { queue = []; }
+  } catch { hush(); }
 }

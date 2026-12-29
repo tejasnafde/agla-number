@@ -2,6 +2,7 @@ import { AnekDevanagari_500Medium, AnekDevanagari_600SemiBold, AnekDevanagari_70
 import { YatraOne_400Regular } from '@expo-google-fonts/yatra-one';
 import { useFonts } from 'expo-font';
 import { useKeepAwake } from 'expo-keep-awake';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, BackHandler, Easing, View, useWindowDimensions } from 'react-native';
@@ -13,7 +14,7 @@ import { Check, Claim, Paper, Who, Win } from './screens/Claim';
 import { First, Home, Setup } from './screens/Home';
 import { Help, NoMail, Results, Settings, mail } from './screens/Settings';
 import { Code, OneTicket, Play, Tickets } from './screens/Tickets';
-import { useApp, type Arg, type Route } from './store';
+import { NO_SAVE, useApp, type Arg, type Route } from './store';
 import { C, CLOTH } from './theme';
 import { Btn, Rise, Screen, T } from './ui';
 
@@ -52,6 +53,8 @@ export default function App() {
   const route = useApp((s) => s.route), nonce = useApp((s) => s.nonce), ui = useApp((s) => s.s.ui), seen = useApp((s) => s.s.seen);
   // The phone lies on a table between calls: it stays awake while the app is open.
   useKeepAwake();
+  // Upright everywhere; only the room view on the calling screen unlocks sideways.
+  useEffect(() => { void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, []);
   useEffect(() => { if (seen) void initAds(); }, [seen]);
   useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', goBack); return () => sub.remove(); }, []);
   const touch = useRef({ x: 0, y: 0 });
@@ -94,5 +97,5 @@ function Toast() {
   const text = useApp((s) => s.toast);
   useEffect(() => { if (!text) return; const id = setTimeout(() => useApp.setState({ toast: '' }), 2600); return () => clearTimeout(id); }, [text]);
   if (!text) return null;
-  return <View pointerEvents="none" style={{ position: 'absolute', left: 20, right: 20, bottom: 120 }}><Rise key={text} delay={0} style={{ backgroundColor: C.ink, borderRadius: 16, padding: 15 }}><View accessibilityLiveRegion="polite"><T w={6} center color={C.ivory}>{text}</T></View></Rise></View>;
+  return <View pointerEvents="none" style={{ position: 'absolute', left: 20, right: 20, bottom: 120 }}><Rise key={text} delay={0} style={{ backgroundColor: C.ink, borderRadius: 16, padding: 15 }}><View accessibilityLiveRegion="polite"><T w={6} center color={C.ivory}>{text === NO_SAVE ? t('noSave') : text}</T></View></Rise></View>;
 }

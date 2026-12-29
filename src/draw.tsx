@@ -76,9 +76,10 @@ const PRINT = (() => {
   }
   return p;
 })();
-export const RANI_BAG = { cloth: C.rani, dark: C.raniD, print: '#E8638F' }, HALDI_BAG = { cloth: C.haldi, dark: '#D98A00', print: '#E08F00' };
+export interface Cloth { cloth: string; dark: string; print: string }
+export const RANI_BAG: Cloth = { cloth: C.rani, dark: C.raniD, print: '#E8638F' }, HALDI_BAG: Cloth = { cloth: C.haldi, dark: '#D98A00', print: '#E08F00' };
 /** `fill` narrows the bag as the coins leave it. */
-export const BagArt = memo(({ width, hues, fill = 1 }: { width: number; hues: typeof RANI_BAG; fill?: number }) => (
+export const BagArt = memo(({ width, hues, fill = 1 }: { width: number; hues: Cloth; fill?: number }) => (
   <Svg width={width} height={(width * 206) / 260} viewBox="0 0 260 206">
     <G transform={`translate(${f1(130 * (1 - fill))} 0) scale(${fill.toFixed(3)} 1)`}>
       <Path d={BODY} fill={hues.cloth} /><Path d={PRINT} fill={hues.print} />
