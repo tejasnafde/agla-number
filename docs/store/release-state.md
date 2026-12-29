@@ -6,6 +6,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 - Package and bundle id: `app.tn07.aglanumber`. Store title: "Agla Number: Tambola Caller".
 - Play account: the GlycoCare organisation account (see INFRA.md, "App store developer accounts").
+- Play app record (draft, 2026-12-29): app id `4973362980098265353`, Game, Free, en-US, automatic protection on (Google's default).
+  Dashboard: https://play.google.com/console/u/1/developers/6372180167942437023/app/4973362980098265353/app-dashboard
 - AdMob (GlycoCare account, publisher `pub-8366452176995091`), created 2026-12-29:
 
 | | App id | Banner `agla-banner` | Full screen `agla-after-game` |
@@ -23,6 +25,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Done
 
+- M30s test build: `D:\a\tambola-18943e0-testads.apk`; the compiled code has the test ads flag on.
 - Dock build of `a4b9704`: typecheck, tests, store bundle `D:\a\tambola-a4b9704.aab` (the APK of the same name has real ads: do not install). The bundle signs with
   `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36); the real Android ad ids are inside.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
@@ -32,8 +35,9 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Not done
 
+- Trademark search on IP India: nine searches pending, needs the owner (`docs/name-check.md`).
 - Nothing has run on a phone. Test on the Galaxy M30s only; never tap a real ad.
-- Play app record: the owner ticks the declarations and clicks Create app.
+- Play: listing, declarations and the bundle upload are still empty in the draft. Nothing goes to review until the owner says go.
 - App Store app record, then an iPhone build on EAS.
 - Screenshots from the M30s, content rating (answer the simulated gambling question with care: numbers game, no stakes),
   data safety (ads: advertising id and device ids go to Google), ads declaration: yes, target audience: not children.
