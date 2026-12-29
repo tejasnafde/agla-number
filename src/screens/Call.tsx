@@ -25,7 +25,7 @@ function Coin({ n, c, fresh, from, room }: { n: number; c: number; fresh: boolea
   const p = useRef(new Animated.Value(fresh && !still ? 0 : 1)).current;
   useEffect(() => { const a = Animated.timing(p, { toValue: 1, duration: 560, easing: Easing.linear, useNativeDriver: true }); a.start(); return () => a.stop(); }, [p]);
   const at = (input: number[], out: number[]) => p.interpolate({ inputRange: input, outputRange: out, easing: bez });
-  const size = c * (n < 10 || room ? 0.82 : 0.68);
+  const size = c * (n < 10 ? 0.82 : room ? 0.74 : 0.68);
   return (
     <Animated.View style={{ position: 'absolute', width: c, height: c, transform: [{ translateY: at([0, 0.72, 1], [from, -c * 0.05, 0]) }, { scale: at([0, 0.72, 1], [0.18, 1.05, 1]) }] }}>
       <Animated.View style={{ transform: [{ scaleY: p.interpolate({ inputRange: [0, 0.18, 0.36, 0.54, 0.72, 1], outputRange: [1, 0.08, 1, 0.08, 1, 1] }) }] }}><CoinArt size={c} /></Animated.View>
