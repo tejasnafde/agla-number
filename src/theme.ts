@@ -7,6 +7,6 @@ export const C = {
 export const F = { num: 'YatraOne_400Regular', t5: 'AnekDevanagari_500Medium', t6: 'AnekDevanagari_600SemiBold', t7: 'AnekDevanagari_700Bold', t8: 'AnekDevanagari_800ExtraBold' } as const;
 export const PAPER = ['#FFE588', '#F9C3D2', '#C4E3F2', '#D3E8BE', '#F8CFA2', '#E2D2F0'];
 export const CLOTH: Record<Route, string> = {
-  first: C.haldi, home: C.haldi, setup: C.haldi, settings: C.haldi, help: C.haldi, results: C.haldi, call: C.rani,
+  first: C.haldi, home: C.haldi, setup: C.haldi, settings: C.haldi, help: C.haldi, licences: C.haldi, results: C.haldi, call: C.rani,
   claim: C.teal, who: C.teal, check: C.teal, paper: C.teal, win: C.genda, tickets: C.pista, ticket: C.pista, code: C.pista, play: C.pista,
 };
