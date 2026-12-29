@@ -14,7 +14,7 @@ const SHOTS = [
   ['tickets', 'A proper ticket for everyone', '#B5124F', '#FFF6E3', AD],
   ['share', 'Send tickets as pictures', '#0B5559', '#FFF6E3', NAV],
   ['check', 'Checks the claim for you', '#FFB71B', '#2A0A20', NAV],
-  ['win', 'Every win gets a garland', '#B5124F', '#FFF6E3', NAV],
+  ['win', "Shows the winner's name", '#B5124F', '#FFF6E3', NAV],
   ['board', 'All 90 numbers on one board', '#CDE2AE', '#2A0A20', NAV],
   ['start', 'Four voices, English and Hindi', '#0B5559', '#FFF6E3', NAV],
 ];
