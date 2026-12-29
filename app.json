@@ -34,7 +34,7 @@
       "expo-sharing",
       ["expo-splash-screen", { "backgroundColor": "#FFB71B" }],
       ["expo-screen-orientation", { "initialOrientation": "PORTRAIT_UP" }],
-      ["expo-audio", { "microphonePermission": false }],
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
       ["react-native-google-mobile-ads", {
         "androidAppId": "ca-app-pub-3940256099942544~3347511713",
         "iosAppId": "ca-app-pub-3940256099942544~1458002511",
