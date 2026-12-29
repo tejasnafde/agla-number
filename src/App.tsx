@@ -3,7 +3,7 @@ import { YatraOne_400Regular } from '@expo-google-fonts/yatra-one';
 import { useFonts } from 'expo-font';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as ScreenOrientation from 'expo-screen-orientation';
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar, setStatusBarStyle } from 'expo-status-bar';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, BackHandler, Easing, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -57,12 +57,15 @@ export default function App() {
   useEffect(() => { void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, []);
   useEffect(() => { if (seen) void initAds(); }, [seen]);
   useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', goBack); return () => sub.remove(); }, []);
+  // Set again on every screen: a sheet or the phone's share menu can leave the wrong colour behind.
+  const bar = CLOTH[route] === C.rani || CLOTH[route] === C.teal ? 'light' : 'dark';
+  useEffect(() => { setStatusBarStyle(bar); }, [bar, nonce]);
   const touch = useRef({ x: 0, y: 0 });
   if (!loaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.haldi }} />;
   const Now = SCREENS[route];
   return (
     <SafeAreaProvider>
-      <StatusBar style={CLOTH[route] === C.rani || CLOTH[route] === C.teal ? 'light' : 'dark'} />
+      <StatusBar style={bar} />
       <View style={{ flex: 1, backgroundColor: CLOTH[route] }} onTouchStart={(e) => { touch.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}>
         {/* The language is part of the key: every word on the screen is drawn again when it changes. */}
         <Catch><Now key={`${route}-${nonce}-${ui}`} /></Catch>

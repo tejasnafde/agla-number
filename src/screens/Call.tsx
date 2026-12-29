@@ -20,17 +20,19 @@ let still = false; // the phone's "reduce motion" setting
 void AccessibilityInfo.isReduceMotionEnabled().then((v) => { still = v; }).catch(() => {});
 AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => { still = v; });
 
+/** Yatra One's digits sit high in their line; this share of the size puts them in the middle of the coin. */
+const SIT = 0.055;
 /** Jumps out blank and spinning, then shows its number upright. Digits never spin. */
 function Coin({ n, c, fresh, from, room }: { n: number; c: number; fresh: boolean; from: number; room: boolean }) {
   const p = useRef(new Animated.Value(fresh && !still ? 0 : 1)).current;
   useEffect(() => { const a = Animated.timing(p, { toValue: 1, duration: 560, easing: Easing.linear, useNativeDriver: true }); a.start(); return () => a.stop(); }, [p]);
   const at = (input: number[], out: number[]) => p.interpolate({ inputRange: input, outputRange: out, easing: bez });
-  const size = c * (n < 10 ? 0.82 : room ? 0.74 : 0.68);
+  const size = c * (n < 10 ? 0.82 : room ? 0.7 : 0.68);
   return (
     <Animated.View style={{ position: 'absolute', width: c, height: c, transform: [{ translateY: at([0, 0.72, 1], [from, -c * 0.05, 0]) }, { scale: at([0, 0.72, 1], [0.18, 1.05, 1]) }] }}>
       <Animated.View style={{ transform: [{ scaleY: p.interpolate({ inputRange: [0, 0.18, 0.36, 0.54, 0.72, 1], outputRange: [1, 0.08, 1, 0.08, 1, 1] }) }] }}><CoinArt size={c} /></Animated.View>
       <Animated.View accessible accessibilityLabel={en(n)} style={{ position: 'absolute', width: c, height: c, alignItems: 'center', justifyContent: 'center', opacity: at([0, 0.55, 0.82, 1], [0, 0, 1, 1]), transform: [{ scale: at([0, 0.55, 0.82, 1], [0.5, 0.5, 1.1, 1]) }] }}>
-        <T num size={size} lh={1.3} maxFontSizeMultiplier={1} style={{ letterSpacing: -size * 0.02 }}>{n}</T>
+        <T num size={size} lh={1.3} maxFontSizeMultiplier={1} style={{ letterSpacing: -size * 0.02, transform: [{ translateY: size * SIT }] }}>{n}</T>
         {TURN.has(n) ? <View style={{ position: 'absolute', bottom: c * (room ? 0.12 : 0.17), width: c * 0.4, height: c * 0.035, borderRadius: 9, backgroundColor: C.ink }} /> : null}
       </Animated.View>
     </Animated.View>
@@ -44,7 +46,7 @@ function Leaving({ n, c, to, plain }: { n: number; c: number; to: [number, numbe
   return (
     <Animated.View style={{ position: 'absolute', width: c, height: c, opacity: plain ? i([1, 0.3, 0]) : 1, transform: plain ? [{ scale: i([1, 0.95, 0.9]) }] : [{ translateX: i([0, to[0] * 0.35, to[0]]) }, { translateY: i([0, to[1] * 0.75, to[1]]) }, { scale: i([1, 0.42, 0.18]) }] }}>
       <CoinArt size={c} />
-      <View style={{ position: 'absolute', width: c, height: c, alignItems: 'center', justifyContent: 'center' }}><T num size={c * 0.68} lh={1.3} maxFontSizeMultiplier={1}>{n}</T></View>
+      <View style={{ position: 'absolute', width: c, height: c, alignItems: 'center', justifyContent: 'center' }}><T num size={c * 0.68} lh={1.3} maxFontSizeMultiplier={1} style={{ transform: [{ translateY: c * 0.68 * SIT }] }}>{n}</T></View>
     </Animated.View>
   );
 }

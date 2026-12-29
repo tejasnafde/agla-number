@@ -1,6 +1,6 @@
 // Shared parts of every screen.
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions, type StyleProp, type TextInputProps, type TextProps, type ViewStyle } from 'react-native';
+import { Animated, Easing, KeyboardAvoidingView, Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions, type StyleProp, type TextInputProps, type TextProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BANNER, useAds } from './ads';
 import { Icon } from './draw';
@@ -13,7 +13,9 @@ export const OUT = Easing.bezier(0.2, 0.8, 0.2, 1);
 
 /** Text. `num` is the display face for numbers and titles. */
 export function T({ size = 17, w = 5, num, color = C.ink, center, style, lh, ...p }: TextProps & { size?: number; w?: 5 | 6 | 7 | 8; num?: boolean; color?: string; center?: boolean; lh?: number }) {
-  return <Text maxFontSizeMultiplier={1.2} {...p} style={[{ fontFamily: num ? F.num : F[`t${w}`], fontSize: size, lineHeight: Math.round(size * (lh ?? (num ? 1.24 : 1.36))), color, includeFontPadding: false, textAlign: center ? 'center' : undefined }, style]} />;
+  // Hindi vowel signs stand above the line; Android cuts them off in a tight one.
+  const hindi = /[\u0900-\u097F]/.test(String(p.children)), line = Math.max(lh ?? (num ? 1.24 : 1.36), hindi ? (num ? 1.45 : 1.6) : 0);
+  return <Text maxFontSizeMultiplier={1.2} {...p} style={[{ fontFamily: num ? F.num : F[`t${w}`], fontSize: size, lineHeight: Math.round(size * line), color, includeFontPadding: false, textAlign: center ? 'center' : undefined }, style]} />;
 }
 /** Anything that can be pressed: it gives a little under the finger. */
 export function Tap({ children, style, onPress, label, role = 'button', state, hit }: { children?: React.ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; label?: string; role?: 'button' | 'radio' | 'switch' | 'link'; state?: { checked?: boolean; selected?: boolean }; hit?: number }) {
@@ -37,7 +39,8 @@ export function Screen({ bg, children, banner, style }: { bg: string; children: 
   const ins = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: bg, paddingTop: ins.top + 6 }}>
-      <View style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: banner ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</View>
+      {/* Android draws edge to edge, so the window does not shrink for the keyboard: the content moves up itself. The ad strip stays under it. */}
+      <KeyboardAvoidingView behavior="padding" style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: banner ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</KeyboardAvoidingView>
       {banner ? <Banner bottom={ins.bottom} /> : null}
     </View>
   );
