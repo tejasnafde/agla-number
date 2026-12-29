@@ -1,6 +1,6 @@
 // Tickets: make, share as a picture, type a code, play on this phone.
 import * as Sharing from 'expo-sharing';
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { BRAND } from '../brand';
@@ -14,7 +14,7 @@ import { Btn, Field, Head, Rise, Screen, Scroll, Sheet, T, Tap, Ticket } from '.
 
 /** Shows the exact picture first, then opens the phone's share sheet with it. */
 export function PictureSheet({ onClose, title, children }: { onClose: () => void; title: string; children: React.ReactNode }) {
-  const ref = useRef<View>(null), busy = useRef(false);
+  const ref = useRef<ComponentRef<typeof View>>(null), busy = useRef(false);
   const send = async () => {
     if (busy.current) return;
     busy.current = true;
@@ -35,7 +35,7 @@ export function PictureSheet({ onClose, title, children }: { onClose: () => void
 }
 
 export function Tickets() {
-  const players = useApp((x) => x.s.players), go = useApp((x) => x.go), [name, setName] = useState(''), list = useRef<ScrollView>(null);
+  const players = useApp((x) => x.s.players), go = useApp((x) => x.go), [name, setName] = useState(''), list = useRef<ComponentRef<typeof ScrollView>>(null);
   const add = () => { const n = name.trim(); if (!n) return; addPlayer(n); setName(''); sfx('tap'); setTimeout(() => list.current?.scrollToEnd({ animated: true }), 120); };
   return (
     <Screen bg={C.pista} banner>
