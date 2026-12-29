@@ -8,7 +8,7 @@ import { BRAND } from '../brand';
 import { Flower } from '../draw';
 import { t, winHow, winName } from '../i18n';
 import licences from '../licences.json';
-import { WINS, showOffer, type Bought } from '../logic';
+import { TICKET_SUM, WINS, showOffer, ticketSum, type Bought } from '../logic';
 import { buyNoAds, initPurchases, restoreNoAds } from '../purchases';
 import { done, notify, useApp } from '../store';
 import { C } from '../theme';
@@ -25,6 +25,11 @@ export function mail(kind: 'Feedback' | 'Problem'): Promise<unknown> {
 export function NoMail() {
   const [copied, setCopied] = useState(false);
   return <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 12 }}><T selectable size={15} style={{ flex: 1 }}>{t('noMail', { email: BRAND.email })}</T><Btn small kind="line" label={t(copied ? 'copied' : 'copy')} onPress={() => { void Clipboard.setStringAsync(BRAND.email).then(() => setCopied(true)); }} /></View>;
+}
+/** A long press runs the ticket check in the app's own engine, to compare two phones. English only: it is for testing. */
+function Version() {
+  const [sum, setSum] = useState('');
+  return <T size={14} style={{ opacity: 0.75, paddingVertical: 8 }} onLongPress={() => setSum(ticketSum())}>{`${BRAND.name} ${BRAND.version}${sum ? `, tickets ${sum === TICKET_SUM ? 'OK' : 'WRONG'} ${sum}` : ''}`}</T>;
 }
 /** Runs a purchase or a restore, then says what happened. Nothing is said when the ads go or the user cancels. */
 const shop = (act: () => Promise<Bought>, none: 'buyFailed' | 'noPurchase') => void act().then((r) => {
@@ -58,7 +63,7 @@ export function Settings() {
         <Row label={t('privacy')} onPress={() => open(BRAND.privacy)} />
         <Row label={t('licences')} onPress={() => go('licences')} />
         <T size={15} style={{ paddingVertical: 12, borderTopWidth: 1.5, borderTopColor: '#2A0A2022' }}>{t('fun')}</T>
-        <T size={14} style={{ opacity: 0.75 }}>{BRAND.name} {BRAND.version}</T>
+        <Version />
       </Scroll>
     </Screen>
   );

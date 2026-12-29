@@ -67,6 +67,17 @@ export function ticketFor(code: string): Ticket | null {
   const c = tidyCode(code);
   return c ? makeSheet(c.slice(0, -2))['ABCDEF'.indexOf(c.slice(-1))] : null;
 }
+/**
+ * One checksum over 576 tickets: every sheet word, numbers from both ends and the middle, all six letters.
+ * Two phones that show the same sum make the same ticket from the same code. If this ever differs from TICKET_SUM,
+ * shared codes are broken: fix the code, do not store the new sum.
+ */
+export const TICKET_SUM = '2fa90b77';
+export function ticketSum(): string {
+  let h = 2166136261;
+  for (const w of WORDS) for (const n of [1, 10, 57, 99]) for (const l of 'ABCDEF') for (const x of ticketFor(`${w} ${n} ${l}`)!.flat()) h = Math.imul(h ^ x, 16777619);
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
 /** The next player's ticket. Six players share a sheet; the seventh starts a new one. */
 export function nextPlayer(name: string, sheet: string | null, made: number, late: number, r: () => number = Math.random): { player: Player; sheet: string } {
   const s = !sheet || made % 6 === 0 ? `${WORDS[Math.floor(r() * WORDS.length)]} ${10 + Math.floor(r() * 89)}` : sheet;

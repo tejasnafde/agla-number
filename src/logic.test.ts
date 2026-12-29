@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { HI, NICK, WINS, WORDS, afterGame, alreadyWon, calledIn, cellsFor, checkClaim, clipsFor, en, finishedBy, fixedClip, makeSheet, newGame, nextPlayer, ownsNoAds, rng, showOffer, ticketFor, tidyCode, validGame, whyNotBought } from './logic';
+import { HI, NICK, TICKET_SUM, WINS, WORDS, afterGame, alreadyWon, calledIn, cellsFor, checkClaim, clipsFor, en, finishedBy, fixedClip, makeSheet, newGame, nextPlayer, ownsNoAds, rng, showOffer, ticketFor, ticketSum, tidyCode, validGame, whyNotBought } from './logic';
 
 describe('tickets', () => {
+  // The same check runs inside the app: Settings, long press on the version line.
+  it('gives the ticket that every phone already gives for a code', () => { expect(ticketSum()).toBe(TICKET_SUM); });
   it('follows the rules on every sheet the app can make', () => {
     for (const w of WORDS) for (let i = 1; i <= 99; i++) {
       const sheet = makeSheet(`${w} ${i}`), bad: string[] = [];
