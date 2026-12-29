@@ -40,7 +40,10 @@ export function Screen({ bg, children, banner, style }: { bg: string; children: 
   return (
     <View style={{ flex: 1, backgroundColor: bg, paddingTop: ins.top + 6 }}>
       {/* Android draws edge to edge, so the window does not shrink for the keyboard: the content moves up itself. The ad strip stays under it. */}
-      <KeyboardAvoidingView behavior="padding" style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: banner ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</KeyboardAvoidingView>
+      {/* It sets its own paddingBottom, so the room for the navigation bar is on the view inside. */}
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+        <View style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: banner ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</View>
+      </KeyboardAvoidingView>
       {banner ? <Banner bottom={ins.bottom} /> : null}
     </View>
   );
