@@ -50,8 +50,9 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 - App Store Connect: product `6853766831`, English and Hindi, INR 150 as the base price, other countries follow Apple's own conversion. Draft: a review screenshot is missing.
 - Data safety (saved, not sent) and `data-safety.csv`: purchase history, collected, optional, app functionality. Use the same for App Privacy.
 - Not done:
-  - Google service account key for RevenueCat: approved, Nautanki makes one key for both apps. Do not make a second. The Apple in-app purchase key waits for the iPhone build. RevenueCat does not save the App Store app
-    without the Apple key, so there is no public iPhone key and the offer is hidden on iPhone.
+  - Google key for RevenueCat: the shared key is uploaded and saved (2026-12-29; INFRA.md, "One RevenueCat Play key for the ad apps"). RevenueCat reads the product catalog
+    but says the package name was not found; Google can take up to 36 hours. Press "Check again" on the Play app page after that.
+  - Apple in-app purchase key: the owner is deciding. RevenueCat does not save the App Store app without it, so there is no public iPhone key and the offer is hidden on iPhone.
   - The Play product: Play needs an uploaded bundle with billing first.
   - Privacy page: commit `d58e9b0` on branch `privacy/agla-number-remove-ads` of tejasnafde.github.io, local only. Publish it before the release.
   - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
@@ -64,12 +65,15 @@ Owner decides:
 - **Play content rating: the owner fills it in by hand.** Section 3 of the IARC terms restricts automated scripts in the rating tool (2026-12-29), so no agent
   or script does it. Simulated gambling question: a numbers game, no stakes. On that day Play already said the ESRB rating was "'teen' or higher".
 - Trademark search on IP India: nine searches (`docs/name-check.md`).
-- An iPhone build (not approved yet).
+- Apple purchase key for RevenueCat; age rating answers and countries on the App Store (`app-store-answers.md`).
 
 Then:
 - Analytics, crash reports and error boundaries: copy the shared version from Nautanki, events in `docs/events.md`. No final build before that.
 - The repository is public (`tejasnafde/agla-number`): run gitleaks before every push; logs and artifacts are public too.
 - Store bundle with the remove-ads code, built by the shared GitHub Actions workflow (wait for it; no EAS, nothing on dock), signed on the Mac: sign, `greenlight playscan --aab`, upload as a draft internal release. `a4b9704.aab` is too old.
-- App Store: age rating, App Privacy (map from `data-safety.csv`), content rights, countries (China mainland needs extra filings), review contact with phone.
+- **iPhone comes out together with Android** (owner, 2026-12-29). Build with a copy of Nautanki's iPhone workflow; the signing files go only in a `release` environment, `main` only,
+  with the owner's approval on each run. All answers are ready in `app-store-answers.md`; App Privacy goes out with the telemetry. Review contact and notes are in the draft.
+- Ticket codes across phones: `ticketSum()` in `src/logic.ts` covers 576 tickets, stored sum `2fa90b77`. The test checks it; a long press on the version line in Settings checks it on the phone.
+  Same sum in Node and in Apple's JavaScriptCore; not yet run in the app on a phone. Then the check by hand, steps in `app-store-answers.md`.
 - `play-publisher@teejayproject` release access to this app only.
 - After release: store links in `src/brand.ts` and AdMob, review notification emails.

@@ -120,11 +120,12 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     </Modal>
   );
 }
-export const Field = (p: TextInputProps) => <TextInput placeholderTextColor="#2A0A2099" maxFontSizeMultiplier={1.2} autoCorrect={false} {...p} style={[{ height: 60, borderRadius: 18, backgroundColor: C.ivory, paddingHorizontal: 18, fontFamily: F.t7, fontSize: 20, color: C.ink }, p.style]} />;
+export const Field = (p: TextInputProps) => <TextInput placeholderTextColor="#2A0A2099" maxFontSizeMultiplier={1.2} autoCorrect={false} {...p} style={[{ height: 60, minWidth: 0, borderRadius: 18, backgroundColor: C.ivory, paddingHorizontal: 18, fontFamily: F.t7, fontSize: 20, color: C.ink }, p.style]} />;
 
 /** A paper ticket. `cell` replaces the plain number, for checks and for marking. */
 export function Ticket({ t: g, i = 0, name, code, sm, cell }: { t: TicketT; i?: number; name: string; code: string; sm?: boolean; cell?: (n: number) => React.ReactNode }) {
-  const paper = PAPER[i % 6], h = sm ? 26 : 50;
+  const { width } = useWindowDimensions(), paper = PAPER[i % 6], h = sm ? 26 : 50;
+  const big = Math.min(22, Math.round(width / 19)); // two digits must fit a cell of the shared picture on a 320 point iPhone
   return (
     <View style={{ borderRadius: 14, padding: sm ? 9 : 10, backgroundColor: paper }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, paddingHorizontal: 3, paddingBottom: 6 }}>
@@ -133,7 +134,7 @@ export function Ticket({ t: g, i = 0, name, code, sm, cell }: { t: TicketT; i?: 
       <View style={{ backgroundColor: C.ink, padding: 1.5, gap: 1.5 }}>
         {g.map((row, r) => (
           <View key={r} style={{ flexDirection: 'row', gap: 1.5 }}>
-            {row.map((n, c) => <View key={c} style={{ flex: 1, height: h, backgroundColor: paper, alignItems: 'center', justifyContent: 'center' }}>{n ? cell?.(n) ?? <T w={7} size={sm ? 15 : 22} maxFontSizeMultiplier={1}>{n}</T> : <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#2A0A2017' }} />}</View>)}
+            {row.map((n, c) => <View key={c} style={{ flex: 1, height: h, backgroundColor: paper, alignItems: 'center', justifyContent: 'center' }}>{n ? cell?.(n) ?? <T w={7} size={sm ? 15 : big} maxFontSizeMultiplier={1}>{n}</T> : <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#2A0A2017' }} />}</View>)}
           </View>
         ))}
       </View>
