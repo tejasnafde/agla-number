@@ -13,7 +13,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | Android | `ca-app-pub-8366452176995091~2736197015` | `ca-app-pub-8366452176995091/6352008391` | `ca-app-pub-8366452176995091/5358490922` |
 | iPhone | `ca-app-pub-8366452176995091~8615209659` | `ca-app-pub-8366452176995091/5968865013` | `ca-app-pub-8366452176995091/3718106192` |
 
-- The app still uses Google's TEST ids (`app.json`, `src/ads.ts`). The owner has not approved the real ones.
+- The owner approved the real ids on 2026-12-29. Release builds use them (`app.json`, `src/ads.ts`); development builds use Google's test units.
+  So a release APK shows real ads on any phone that is not a registered AdMob test device: install it on the M30s only.
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
   `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
 - Apple: bundle id registered, record `VMV3TD588S`. No app record yet: it needs the Account Holder's web login.
@@ -22,7 +23,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 ## Done
 
 - Dock build of `091fd50`: typecheck, tests, `D:\a\tambola-091fd50.apk` (test this one) and `.aab`. The bundle signs with
-  `scripts/sign-aab.sh`; signing and `greenlight playscan --aab` (0 warnings, targetSdk 36) were run on `36470ed`, one commit earlier. It has TEST ad ids: rebuild before upload.
+  `scripts/sign-aab.sh`; signing and `greenlight playscan --aab` (0 warnings, targetSdk 36) were run on `36470ed`, one commit earlier. It has TEST ad ids: a build with the real ones comes after it.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).
 

@@ -4,10 +4,14 @@
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-// Google's public test units. The real ones go in only after the owner approves them.
+// Development builds use Google's public test units. Test release builds only on the registered test phone; never tap a real ad.
 const ios = Platform.OS === 'ios';
-export const BANNER = ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111';
-const FULL = ios ? 'ca-app-pub-3940256099942544/4411468910' : 'ca-app-pub-3940256099942544/1033173712';
+export const BANNER = __DEV__
+  ? (ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111')
+  : (ios ? 'ca-app-pub-8366452176995091/5968865013' : 'ca-app-pub-8366452176995091/6352008391');
+const FULL = __DEV__
+  ? (ios ? 'ca-app-pub-3940256099942544/4411468910' : 'ca-app-pub-3940256099942544/1033173712')
+  : (ios ? 'ca-app-pub-8366452176995091/3718106192' : 'ca-app-pub-8366452176995091/5358490922');
 
 type Mod = typeof import('react-native-google-mobile-ads');
 export const useAds = create<{ mod: Mod | null; ready: boolean; choices: boolean }>(() => ({ mod: null, ready: false, choices: false }));

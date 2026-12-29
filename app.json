@@ -36,8 +36,8 @@
       ["expo-screen-orientation", { "initialOrientation": "PORTRAIT_UP" }],
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
       ["react-native-google-mobile-ads", {
-        "androidAppId": "ca-app-pub-3940256099942544~3347511713",
-        "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+        "androidAppId": "ca-app-pub-8366452176995091~2736197015",
+        "iosAppId": "ca-app-pub-8366452176995091~8615209659",
         "delayAppMeasurementInit": true
       }]
     ]
