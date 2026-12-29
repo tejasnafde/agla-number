@@ -63,6 +63,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | Bangladesh | no App Store | BDT 120, by hand |
 | Everywhere else | automatic from USD 2.99 | converted from USD 2.99 |
 
+- Data safety needed no change for Firebase (2026-12-30): the saved answers already list location, interactions, crash logs, diagnostics and device ids for analytics.
 - Data safety (saved, not sent) and `data-safety.csv`: purchase history, collected, optional, app functionality. Use the same for App Privacy.
 - Not done:
   - Google key for RevenueCat: the shared key is uploaded and saved (2026-12-29; INFRA.md, "One RevenueCat Play key for the ad apps"). RevenueCat reads the product catalog
@@ -70,7 +71,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
   - App Store side of RevenueCat (2026-12-30): app `appb44c8c8dbc`, in-app purchase key `9AR2X9H4QH` (shared with Radix and Nautanki, "Valid credentials"), product `proddf5b0b39dc`,
     attached to `no_ads` and to the `default` offering. The public iPhone key is in `app.json`, so the offer is on for iPhone.
   - The Play product: Play needs an uploaded bundle with billing first.
-  - Privacy page: commit `d58e9b0` on branch `privacy/agla-number-remove-ads` of tejasnafde.github.io, local only. Publish it before the release.
+  - Privacy page: branch `privacy/agla-number-remove-ads` of tejasnafde.github.io (purchase, crash reports, usage events). The owner merges it, before the release.
   - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
   - Content rating form: the in-app purchases answer is Yes (the owner fills it in).
 
