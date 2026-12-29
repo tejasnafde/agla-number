@@ -1,6 +1,6 @@
 // Choices that appear in more than one place: menu language, spoken language, speed and the caller.
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { View } from 'react-native';
 import { sayNumber } from '../caller';
 import { t } from '../i18n';
 import { useApp } from '../store';
@@ -17,16 +17,16 @@ export function CallerPick() {
   return (
     <>
       <Label>{t('who')}</Label>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20, marginBottom: 8 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+      <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
         {VOICES.map((v) => {
           const on = v.id === cur, fg = on ? C.ivory : C.ink;
           return (
-            <Tap key={v.id} role="radio" state={{ checked: on }} onPress={() => { save({ voice: v.id }); sayNumber(47); }} style={{ minHeight: 62, borderRadius: 18, paddingHorizontal: 16, justifyContent: 'center', backgroundColor: on ? C.ink : '#2A0A201A' }}>
+            <Tap key={v.id} role="radio" state={{ checked: on }} onPress={() => { save({ voice: v.id }); sayNumber(47); }} style={{ flexBasis: '47%', flexGrow: 1, minHeight: 62, paddingVertical: 6, borderRadius: 18, paddingHorizontal: 16, justifyContent: 'center', backgroundColor: on ? C.ink : '#2A0A201A' }}>
               <T num size={20} color={fg}>{s.ui === 'hi' ? v.nameHi : v.name}</T><T size={13.5} color={fg} lh={1.25}>{s.ui === 'hi' ? v.aboutHi : v.about}</T>
             </Tap>
           );
         })}
-      </ScrollView>
+      </View>
     </>
   );
 }

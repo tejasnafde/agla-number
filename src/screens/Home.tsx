@@ -39,7 +39,7 @@ export function Home() {
       <View style={{ height: width / 5, width }}><Toran width={width} /></View>
       <View style={{ position: 'absolute', right: 10, top: width / 5 }}><Tap label={t('settings')} onPress={() => go('settings')} style={{ width: 52, height: 52, alignItems: 'center', justifyContent: 'center' }}><Icon name="gear" size={30} color={C.ink} /></Tap></View>
       <Rise style={{ alignItems: 'center', marginTop: small ? 0 : 14 }}>
-        <T num size={small ? 60 : 88} lh={1.15} color={C.rani} maxFontSizeMultiplier={1} accessibilityRole="header">{BRAND.name}</T>
+        <T num size={small ? 46 : 74} lh={small ? 1.15 : 0.98} center color={C.rani} maxFontSizeMultiplier={1} accessibilityRole="header">{small ? BRAND.name : BRAND.name.replace(' ', '\n')}</T>
         <T w={6} size={18} center>{t('tagline')}</T>
       </Rise>
       <Rise i={2} style={{ flex: 1, justifyContent: 'center' }}>

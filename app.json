@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Nabbe",
-    "slug": "nabbe",
+    "name": "Agla Number",
+    "slug": "agla-number",
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFB71B",
     "icon": "./assets/icon.png",
     "android": {
-      "package": "app.tn07.nabbe",
+      "package": "app.tn07.aglanumber",
       "versionCode": 1,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
@@ -23,7 +23,7 @@
       }
     },
     "ios": {
-      "bundleIdentifier": "app.tn07.nabbe",
+      "bundleIdentifier": "app.tn07.aglanumber",
       "buildNumber": "1",
       "supportsTablet": false,
       "config": { "usesNonExemptEncryption": false }

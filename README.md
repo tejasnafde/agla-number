@@ -1,4 +1,4 @@
-# Tambola caller (working title: Nabbe)
+# Agla Number: Tambola caller
 
 Offline Expo + TypeScript app: one phone calls the numbers for a family Tambola night, speaks them in English and Hindi, makes
 tickets and checks claims. For fun only: no money, stakes, entry fees or prizes in the app or its copy.

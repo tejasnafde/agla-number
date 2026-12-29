@@ -1,7 +1,6 @@
-# Name check: Nabbe (working title), 2026-12-29
+# Name check: Agla Number, 2026-12-29
 
-- Apple App Store search, India and US: no app called Nabbe. Closest: "Nabbee: Appointment Booking" (WKL Labs LLC), another category.
-- Google Play search, India: no app called Nabbe.
-- Trademark: a web search found no Nabbe mark in India. The official IP India search (classes 9, 28, 41) is NOT done yet.
-- Not legal clearance. The owner must say yes before a package id goes into any store record.
-- Package id in test builds only: `app.tn07.nabbe`.
+Chosen by the owner on 2026-12-29 ("cool"). Means "next number". App id: `app.tn07.aglanumber`.
+- App Store and Play Store search, India: no app with this exact name in the first results.
+- Official IP India trademark search (classes 9, 28, 41): NOT done yet. Not legal clearance.
+- Dropped: Nabbe (working title), Toran (taken: "Toran: Poster & Status Maker"), Potli (taken), Thaili (close to a money wallet).

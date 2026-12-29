@@ -65,8 +65,8 @@ function Bloom({ n, x, y, size }: { n: number; x: number; y: number; size: numbe
   );
 }
 const Side = ({ icon, label, onPress, light, wide, dim }: { icon: 'say' | 'hand' | 'turn'; label: string; onPress: () => void; light?: boolean; wide?: boolean; dim?: boolean }) => (
-  <Tap onPress={onPress} label={label} style={{ height: wide ? 48 : 86, width: wide ? '100%' : 82, flexDirection: wide ? 'row' : 'column', gap: wide ? 9 : 4, borderRadius: wide ? 16 : 24, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? C.ivory : dim ? C.raniDD : C.raniD }}>
-    <Icon name={icon} size={wide ? 24 : 32} color={light ? C.ink : C.ivory} /><T w={6} size={15} lh={1.15} center color={light ? C.ink : C.ivory} maxFontSizeMultiplier={1.1}>{label}</T>
+  <Tap onPress={onPress} label={label} style={{ height: wide ? 48 : 86, width: wide ? '100%' : 82, gap: 4, borderRadius: wide ? 16 : 24, alignItems: 'center', justifyContent: 'center', backgroundColor: light ? C.ivory : dim ? C.raniDD : C.raniD }}>
+    {wide ? null : <Icon name={icon} size={32} color={light ? C.ink : C.ivory} />}<T w={6} size={15} lh={1.15} center color={light ? C.ink : C.ivory} maxFontSizeMultiplier={1.1}>{label}</T>
   </Tap>
 );
 
@@ -161,7 +161,8 @@ export function Call() {
   const again = () => { if (last) sayNumber(last); else notify(t('noNumber')); };
   const bag = <Bag width={land ? 196 : Math.min(W - 40 - 164 + 16, 236)} hues={HALDI_BAG} label={label} sub={sub} onPress={onBag} fill={1 - 0.16 * (seen / 90)} done={sewn} shake={shake} size={small ? 17 : 19} />;
   const stage = (
-    <View style={{ flex: 1, overflow: land ? 'hidden' : 'visible' }} onLayout={(e) => { const { width: w, height: h } = e.nativeEvent.layout; setArea({ w, h }); }}>
+    // The key makes it measure itself again when the phone turns.
+    <View key={land ? 'land' : 'up'} style={{ flex: 1, overflow: land ? 'hidden' : 'visible' }} onLayout={(e) => { const { width: w, height: h } = e.nativeEvent.layout; setArea({ w, h }); }}>
       {c ? (
         <Animated.View pointerEvents="none" style={{ position: 'absolute', left: (area.w - c) / 2, top: land ? (area.h - c) / 2 : 0, width: c, height: c, zIndex: 2, transform: land ? [] : [
           { translateX: bv.interpolate({ inputRange: [0, 1], outputRange: [0, 14 + mini / 2 - area.w / 2] }) }, { translateY: bv.interpolate({ inputRange: [0, 1], outputRange: [0, (mini - c) / 2] }) }, { scale: bv.interpolate({ inputRange: [0, 1], outputRange: [1, mini / c] }) }] }}>
