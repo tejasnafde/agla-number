@@ -43,7 +43,7 @@ Made for Kids: No.
 - **Content rights:** no third-party content. The drawings are ours, the voices are generated (licence in `voice/README.md`), and the fonts are under the SIL Open Font License.
 - **Encryption:** only the system's HTTPS, already answered in `app.json` (`usesNonExemptEncryption: false`).
 - **Countries (proposal):** all except China mainland (a game needs a licence number there). Check App Store Connect for extra questions on South Korea and Vietnam.
-- **Price:** free. Remove ads: INR 150 base price.
+- **Price:** free. Remove ads: prices in `release-state.md`, saved in the draft.
 - **Release:** manual, so the owner picks the moment and both stores can open together.
 - **Review contact and notes:** in the draft. The contact is in INFRA.md; do not copy the phone number here, this repository is public.
 

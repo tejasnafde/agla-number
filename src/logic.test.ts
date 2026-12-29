@@ -119,8 +119,8 @@ describe('remove ads', () => {
     for (const x of [{}, { premium: {} }, { NO_ADS: {} }]) expect(ownsNoAds(x)).toBe(false);
   });
   it('is offered only with a price, and never to somebody who paid', () => {
-    expect(showOffer('₹150.00', false)).toBe(true);
-    for (const [p, owned] of [[null, false], ['', false], ['₹150.00', true], [null, true]] as const) expect(showOffer(p, owned)).toBe(false);
+    expect(showOffer('₹99.00', false)).toBe(true);
+    for (const [p, owned] of [[null, false], ['', false], ['₹99.00', true], [null, true]] as const) expect(showOffer(p, owned)).toBe(false);
   });
   it('tells a cancelled, a pending and a failed payment apart', () => {
     expect([{ userCancelled: true }, { code: '1' }, { code: '20' }, { code: '6' }, { code: '10' }, {}].map(whyNotBought)).toEqual(['cancelled', 'cancelled', 'pending', 'owned', 'failed', 'failed']);

@@ -43,11 +43,24 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Remove ads (owner, 2026-12-29: in the first release)
 
-- One-time purchase, about INR 150, removes the banner and the full-screen ad, unlocks nothing else. Code: `src/purchases.ts`, rules and tests in
+- One-time purchase, removes the banner and the full-screen ad, unlocks nothing else. Code: `src/purchases.ts`, rules and tests in
   `src/logic.ts`; rows in Settings and a link on the results. Hidden until the store gives a price.
 - RevenueCat (free plan): project `e2a6bc56`, Play app `app33c649294f`, entitlement `no_ads`, product `aglanumber_remove_ads` (non-consumable),
   offering `default` with the lifetime package. The public Android key is in `app.json`.
-- App Store Connect: product `6853766831`, English and Hindi, INR 150 as the base price, other countries follow Apple's own conversion. Draft: a review screenshot is missing.
+- App Store Connect: product `6853766831`, English and Hindi, base country United States. Draft: a review screenshot is missing.
+- **Prices (approved by the owner, 2026-12-30).** No launch discount. The app shows only the store's own price text; never write a price in code, listing text or screenshots.
+
+| Country | App Store (saved and read back 2026-12-30) | Google Play (to enter) |
+|---|---|---|
+| United States | USD 2.99, base | USD 2.99, base |
+| India | INR 99, by hand | INR 99, by hand |
+| UK, euro countries, Canada | GBP 2.99, EUR 2.99, CAD 3.99, automatic | the same, by hand |
+| Australia, UAE, Singapore | AUD 4.99, AED 12.99, SGD 3.98, automatic | the same, by hand |
+| Pakistan, Indonesia, Brazil | PKR 300, IDR 19,000, BRL 9.90, by hand | the same, by hand |
+| Nepal | USD 0.99, by hand | about USD 0.99, in the currency Play shows |
+| Bangladesh | no App Store | BDT 120, by hand |
+| Everywhere else | automatic from USD 2.99 | converted from USD 2.99 |
+
 - Data safety (saved, not sent) and `data-safety.csv`: purchase history, collected, optional, app functionality. Use the same for App Privacy.
 - Not done:
   - Google key for RevenueCat: the shared key is uploaded and saved (2026-12-29; INFRA.md, "One RevenueCat Play key for the ad apps"). RevenueCat reads the product catalog
