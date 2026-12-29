@@ -37,9 +37,9 @@ export function Home() {
   return (
     <Screen bg={C.haldi} banner style={{ alignItems: 'center' }}>
       <View style={{ height: width / 5, width }}><Toran width={width} /></View>
-      <View style={{ position: 'absolute', right: 10, top: width / 5 }}><Tap label={t('settings')} onPress={() => go('settings')} style={{ width: 52, height: 52, alignItems: 'center', justifyContent: 'center' }}><Icon name="gear" size={30} color={C.ink} /></Tap></View>
       <Rise style={{ alignItems: 'center', marginTop: small ? 0 : 14 }}>
-        <T num size={small ? 46 : 74} lh={small ? 1.15 : 0.98} center color={C.rani} maxFontSizeMultiplier={1} accessibilityRole="header">{small ? BRAND.name : BRAND.name.replace(' ', '\n')}</T>
+        {/* On one line the name must fit between the settings button and the same space on the left. */}
+        <T num size={small ? Math.min(46, (width - 124) / 6.4) : 74} lh={small ? 1.15 : 0.98} center color={C.rani} maxFontSizeMultiplier={1} accessibilityRole="header">{small ? BRAND.name : BRAND.name.replace(' ', '\n')}</T>
         <T w={6} size={18} center>{t('tagline')}</T>
       </Rise>
       <Rise i={2} style={{ flex: 1, justifyContent: 'center' }}>
@@ -49,6 +49,8 @@ export function Home() {
         <Btn small kind="line" label={t(waiting ? 'newGame' : 'makeTickets')} onPress={() => (waiting ? setAsk(true) : go('tickets'))} />
         <Btn small kind="line" label={t('haveCode')} onPress={() => go('code')} />
       </Rise>
+      {/* After the title, so nothing covers it. */}
+      <View style={{ position: 'absolute', right: 10, top: width / 5 }}><Tap label={t('settings')} onPress={() => go('settings')} style={{ width: 52, height: 52, alignItems: 'center', justifyContent: 'center' }}><Icon name="gear" size={30} color={C.ink} /></Tap></View>
       {ask && game ? (
         <Sheet title={t('againQ')} onClose={() => setAsk(false)}>
           <T style={{ marginBottom: 16 }}>{t('againBody', { n: game.idx })}</T>
