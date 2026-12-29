@@ -21,8 +21,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Done
 
-- Dock build of `36470ed`: typecheck, tests, `D:\a\tambola-36470ed.apk` (test this one) and `.aab`. The bundle signs with
-  `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36). It has TEST ad ids: rebuild before upload.
+- Dock build of `091fd50`: typecheck, tests, `D:\a\tambola-091fd50.apk` (test this one) and `.aab`. The bundle signs with
+  `scripts/sign-aab.sh`; signing and `greenlight playscan --aab` (0 warnings, targetSdk 36) were run on `36470ed`, one commit earlier. It has TEST ad ids: rebuild before upload.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).
 
