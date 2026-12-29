@@ -1,12 +1,14 @@
-// Store screenshots, 1080 x 1920: a real phone capture without its system bars and ad strip, under one line of text.
-// Usage: node scripts/gen-shots.mjs <folder with the 1080 x 2340 captures>. Like gen-icon.mjs, it uses what is already on this Mac.
+// Store screenshots: the app's own screen, without system bars and ad strip, under one line of text.
+// Play, 1080 x 1920:      node scripts/gen-shots.mjs <folder with 1080 x 2340 phone captures r-<name>.png>
+// App Store, 1320 x 2868: node scripts/gen-shots.mjs <folder with 1320 x 2574 captures of the browser build> ios
+// Like gen-icon.mjs, it uses what is already on this Mac.
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire('/Users/tejas/Desktop/projects/switchboard/')('playwright');
-const raw = process.argv[2], out = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'store', 'shots');
-const TOP = 83, NAV = 2214, AD = 2078; // where the status bar ends, and the navigation bar and the ad strip start
+const raw = process.argv[2], ios = process.argv[3] === 'ios', out = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'store', ios ? 'shots-ios' : 'shots');
+const [W, H, CW, CAP, FH, TOP, NAV, AD] = ios ? [1320, 2868, 1320, 440, 2340, 0, 2574, 2418] : [1080, 1920, 1080, 300, 1560, 83, 2214, 2078]; // where the status bar ends, and the navigation bar and the ad strip start
 const SHOTS = [
   ['call', 'Calls every number out loud', '#FFB71B', '#2A0A20', NAV],
   ['tickets', 'A proper ticket for everyone', '#B5124F', '#FFF6E3', AD],
@@ -17,13 +19,13 @@ const SHOTS = [
   ['start', 'Four voices, English and Hindi', '#0B5559', '#FFF6E3', NAV],
 ];
 const b = await chromium.launch({ executablePath: '/Applications/Chromium.app/Contents/MacOS/Chromium' });
-const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const p = await b.newPage({ viewport: { width: W, height: H } });
 for (const [i, [name, text, bg, ink, end]] of SHOTS.entries()) {
-  const h = end - TOP, k = 1560 / (NAV - TOP), src = readFileSync(join(raw, `r-${name}.png`)).toString('base64');
+  const h = end - TOP, k = FH / (NAV - TOP), src = readFileSync(join(raw, `r-${name}.png`)).toString('base64');
   await p.setContent(`<!doctype html><link href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap" rel="stylesheet">
-<body style="margin:0;width:1080px;height:1920px;background:${bg};display:flex;flex-direction:column;align-items:center">
-<div style="height:300px;display:flex;align-items:center;text-align:center;padding:0 90px;color:${ink};font:400 88px/1.08 'Yatra One';text-wrap:balance">${text}</div>
-<div style="width:${1080 * k}px;height:${h * k}px;border-radius:44px;background:url(data:image/png;base64,${src}) 0 ${-TOP * k}px/${1080 * k}px auto"></div>`, { waitUntil: 'networkidle' });
+<body style="margin:0;width:${W}px;height:${H}px;background:${bg};display:flex;flex-direction:column;align-items:center">
+<div style="height:${CAP}px;display:flex;align-items:center;text-align:center;padding:0 90px;color:${ink};font:400 ${W * 0.0815}px/1.08 'Yatra One';text-wrap:balance">${text}</div>
+<div style="width:${CW * k}px;height:${h * k}px;border-radius:44px;background:url(data:image/png;base64,${src}) 0 ${-TOP * k}px/${CW * k}px auto"></div>`, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: join(out, `${i + 1}-${name}.png`) });
 }
