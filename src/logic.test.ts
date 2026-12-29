@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { HI, NICK, WINS, WORDS, afterGame, calledIn, cellsFor, checkClaim, clipsFor, en, fixedClip, makeSheet, newGame, nextPlayer, rng, ticketFor, tidyCode, validGame } from './logic';
+import { HI, NICK, WINS, WORDS, afterGame, alreadyWon, calledIn, cellsFor, checkClaim, clipsFor, en, finishedBy, fixedClip, makeSheet, newGame, nextPlayer, rng, ticketFor, tidyCode, validGame } from './logic';
 
 describe('tickets', () => {
   it('follows the rules on every sheet the app can make', () => {
@@ -63,6 +63,19 @@ describe('claims', () => {
     expect(cellsFor('corners', t)).toEqual([3, 80, 4, 75]);
     expect(checkClaim('early', t, [3, 90, 24, 4, 89, 67, 10])).toMatchObject({ ok: true, completedOn: 67, ago: 1 });
     expect(checkClaim('early', t, [3, 24])).toMatchObject({ ok: false, short: 3 });
+  });
+  it('finds the finishing number on a paper ticket from taps in any order', () => {
+    const called = [3, 90, 24, 4, 89, 67, 10];
+    expect(finishedBy('early', [10, 67, 3, 24, 4, 89], called)).toBe(67);
+    expect(finishedBy('top', [3, 24, 4, 89], called)).toBeNull();
+    expect(finishedBy('corners', [3, 24, 4, 50], called)).toBeNull();
+  });
+  it('gives one ticket a prize once, and lets two tickets share it', () => {
+    const won = [{ k: 'top' as const, name: 'Dadi', n: 80, code: 'MANGO 51 A' }, { k: 'top' as const, name: '', n: 80 }];
+    expect(alreadyWon(won, 'top', 'MANGO 51 A')).toBe(true);
+    expect(alreadyWon(won, 'top', 'MANGO 51 B')).toBe(false);
+    expect(alreadyWon(won, 'full', 'MANGO 51 A')).toBe(false);
+    expect(alreadyWon(won, 'top')).toBe(false);
   });
   it('allows every pattern once all 90 are out', () => {
     for (const k of WINS) expect(checkClaim(k, t, newGame().order).ok).toBe(true);
