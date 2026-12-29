@@ -1,3 +1,98 @@
-import React from 'react';
-import { View } from 'react-native';
-export default function App() { return <View />; }
+import { AnekDevanagari_500Medium, AnekDevanagari_600SemiBold, AnekDevanagari_700Bold, AnekDevanagari_800ExtraBold } from '@expo-google-fonts/anek-devanagari';
+import { YatraOne_400Regular } from '@expo-google-fonts/yatra-one';
+import { useFonts } from 'expo-font';
+import { useKeepAwake } from 'expo-keep-awake';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, BackHandler, Easing, View, useWindowDimensions } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { initAds } from './ads';
+import { t } from './i18n';
+import { Call } from './screens/Call';
+import { Check, Claim, Paper, Who, Win } from './screens/Claim';
+import { First, Home, Setup } from './screens/Home';
+import { Help, NoMail, Results, Settings, mail } from './screens/Settings';
+import { Code, OneTicket, Play, Tickets } from './screens/Tickets';
+import { useApp, type Arg, type Route } from './store';
+import { C, CLOTH } from './theme';
+import { Btn, Rise, Screen, T } from './ui';
+
+const SCREENS: Record<Route, React.ComponentType> = { first: First, home: Home, setup: Setup, settings: Settings, help: Help, results: Results, call: Call, claim: Claim, who: Who, check: Check, paper: Paper, win: Win, tickets: Tickets, ticket: OneTicket, code: Code, play: Play };
+/** Where the Android back button goes. Results has no way back: the game is over. */
+const BACK: Partial<Record<Route, Route>> = { setup: 'home', settings: 'home', help: 'settings', call: 'home', claim: 'call', who: 'claim', check: 'who', paper: 'who', win: 'call', tickets: 'home', ticket: 'tickets', code: 'home', play: 'home' };
+function goBack(): boolean {
+  const { route, arg, pending, go } = useApp.getState();
+  if (pending || route === 'results') return true;
+  const to: [Route, Arg?] | undefined = route === 'play' && arg.back ? ['ticket', { i: arg.i }] : BACK[route] ? [BACK[route]!, { k: arg.k }] : undefined;
+  if (!to) return false;
+  go(...to);
+  return true;
+}
+
+/** A render error keeps the saved game and offers a way back in. */
+class Catch extends React.Component<{ children: React.ReactNode }, { bad: boolean; noMail: boolean }> {
+  state = { bad: false, noMail: false };
+  static getDerivedStateFromError() { return { bad: true }; }
+  componentDidCatch() { useApp.setState({ hadError: true }); }
+  render() {
+    if (!this.state.bad) return this.props.children;
+    return (
+      <Screen bg={C.haldi}>
+        <View style={{ flex: 1, justifyContent: 'center' }}><T num size={36}>{t('broke')}</T><T size={18} style={{ marginTop: 8 }}>{t('brokeBody')}</T></View>
+        {this.state.noMail ? <NoMail /> : null}
+        <Btn label={t('openAgain')} onPress={() => { useApp.setState((s) => ({ route: 'home', arg: {}, pending: null, nonce: s.nonce + 1 })); this.setState({ bad: false }); }} />
+        <Btn kind="text" label={t('problem')} onPress={() => void mail('Problem').catch(() => this.setState({ noMail: true }))} />
+      </Screen>
+    );
+  }
+}
+
+export default function App() {
+  const [loaded, fontError] = useFonts({ YatraOne_400Regular, AnekDevanagari_500Medium, AnekDevanagari_600SemiBold, AnekDevanagari_700Bold, AnekDevanagari_800ExtraBold });
+  const route = useApp((s) => s.route), nonce = useApp((s) => s.nonce), ui = useApp((s) => s.s.ui), seen = useApp((s) => s.s.seen);
+  // The phone lies on a table between calls: it stays awake while the app is open.
+  useKeepAwake();
+  useEffect(() => { if (seen) void initAds(); }, [seen]);
+  useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', goBack); return () => sub.remove(); }, []);
+  const touch = useRef({ x: 0, y: 0 });
+  if (!loaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.haldi }} />;
+  const Now = SCREENS[route];
+  return (
+    <SafeAreaProvider>
+      <StatusBar style={CLOTH[route] === C.rani || CLOTH[route] === C.teal ? 'light' : 'dark'} />
+      <View style={{ flex: 1, backgroundColor: CLOTH[route] }} onTouchStart={(e) => { touch.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}>
+        {/* The language is part of the key: every word on the screen is drawn again when it changes. */}
+        <Catch><Now key={`${route}-${nonce}-${ui}`} /></Catch>
+        <Flood touch={touch} />
+        <Toast />
+      </View>
+    </SafeAreaProvider>
+  );
+}
+
+/** The next cloth spreads from the tap, then the next screen is on it. */
+function Flood({ touch }: { touch: React.RefObject<{ x: number; y: number }> }) {
+  const pending = useApp((s) => s.pending), { width: w, height: h } = useWindowDimensions();
+  const grow = useRef(new Animated.Value(0)).current, fade = useRef(new Animated.Value(1)).current;
+  const [cloth, setCloth] = useState<{ x: number; y: number; r: number; color: string } | null>(null);
+  useEffect(() => {
+    if (!pending) return;
+    const s = useApp.getState(), color = CLOTH[pending.route];
+    if (color === CLOTH[s.route]) return s.arrive();
+    const { x, y } = touch.current ?? { x: w / 2, y: h }, r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 20;
+    grow.setValue(0.01); fade.setValue(1); setCloth({ x, y, r, color });
+    Animated.timing(grow, { toValue: 1, duration: 380, easing: Easing.bezier(0.4, 0, 0.3, 1), useNativeDriver: true }).start(() => {
+      useApp.getState().arrive();
+      Animated.timing(fade, { toValue: 0, duration: 160, delay: 40, useNativeDriver: true }).start(() => setCloth(null));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending]);
+  if (!cloth) return null;
+  return <View pointerEvents={pending ? 'auto' : 'none'} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' }}><Animated.View style={{ position: 'absolute', left: cloth.x - cloth.r, top: cloth.y - cloth.r, width: cloth.r * 2, height: cloth.r * 2, borderRadius: cloth.r, backgroundColor: cloth.color, opacity: fade, transform: [{ scale: grow }] }} /></View>;
+}
+function Toast() {
+  const text = useApp((s) => s.toast);
+  useEffect(() => { if (!text) return; const id = setTimeout(() => useApp.setState({ toast: '' }), 2600); return () => clearTimeout(id); }, [text]);
+  if (!text) return null;
+  return <View pointerEvents="none" style={{ position: 'absolute', left: 20, right: 20, bottom: 120 }}><Rise key={text} delay={0} style={{ backgroundColor: C.ink, borderRadius: 16, padding: 15 }}><View accessibilityLiveRegion="polite"><T w={6} center color={C.ivory}>{text}</T></View></Rise></View>;
+}

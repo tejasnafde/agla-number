@@ -1,0 +1,1470 @@
+[
+{
+"id": "nick-1",
+"en": "Top of the class."
+},
+{
+"id": "en-1",
+"en": "One."
+},
+{
+"id": "hi-1",
+"hi": "एक।"
+},
+{
+"id": "nick-2",
+"en": "One little duck."
+},
+{
+"id": "en-2",
+"en": "Two."
+},
+{
+"id": "hi-2",
+"hi": "दो।"
+},
+{
+"id": "nick-3",
+"en": "Cup of tea."
+},
+{
+"id": "en-3",
+"en": "Three."
+},
+{
+"id": "hi-3",
+"hi": "तीन।"
+},
+{
+"id": "nick-4",
+"en": "Knock at the door."
+},
+{
+"id": "en-4",
+"en": "Four."
+},
+{
+"id": "hi-4",
+"hi": "चार।"
+},
+{
+"id": "nick-5",
+"en": "High five."
+},
+{
+"id": "en-5",
+"en": "Five."
+},
+{
+"id": "hi-5",
+"hi": "पाँच।"
+},
+{
+"id": "nick-6",
+"en": "Hit it for six."
+},
+{
+"id": "en-6",
+"en": "Six."
+},
+{
+"id": "hi-6",
+"hi": "छह।"
+},
+{
+"id": "nick-7",
+"en": "Lucky seven."
+},
+{
+"id": "en-7",
+"en": "Seven."
+},
+{
+"id": "hi-7",
+"hi": "सात।"
+},
+{
+"id": "nick-8",
+"en": "Garden gate."
+},
+{
+"id": "en-8",
+"en": "Eight."
+},
+{
+"id": "hi-8",
+"hi": "आठ।"
+},
+{
+"id": "nick-9",
+"en": "Nine nights of Navratri."
+},
+{
+"id": "en-9",
+"en": "Nine."
+},
+{
+"id": "hi-9",
+"hi": "नौ।"
+},
+{
+"id": "nick-10",
+"en": "Ten heads of Ravan."
+},
+{
+"id": "en-10",
+"en": "Ten."
+},
+{
+"id": "end-10",
+"en": "One zero. Ten."
+},
+{
+"id": "hi-10",
+"hi": "दस।"
+},
+{
+"id": "nick-11",
+"en": "Cricket team."
+},
+{
+"id": "en-11",
+"en": "Eleven."
+},
+{
+"id": "end-11",
+"en": "One one. Eleven."
+},
+{
+"id": "hi-11",
+"hi": "ग्यारह।"
+},
+{
+"id": "nick-12",
+"en": "One dozen."
+},
+{
+"id": "en-12",
+"en": "Twelve."
+},
+{
+"id": "end-12",
+"en": "One two. Twelve."
+},
+{
+"id": "hi-12",
+"hi": "बारह।"
+},
+{
+"id": "nick-13",
+"en": "Unlucky for some."
+},
+{
+"id": "en-13",
+"en": "Thirteen."
+},
+{
+"id": "end-13",
+"en": "One three. Thirteen."
+},
+{
+"id": "hi-13",
+"hi": "तेरह।"
+},
+{
+"id": "nick-14",
+"en": "Valentine's Day."
+},
+{
+"id": "en-14",
+"en": "Fourteen."
+},
+{
+"id": "end-14",
+"en": "One four. Fourteen."
+},
+{
+"id": "hi-14",
+"hi": "चौदह।"
+},
+{
+"id": "nick-15",
+"en": "Independence Day."
+},
+{
+"id": "en-15",
+"en": "Fifteen."
+},
+{
+"id": "end-15",
+"en": "One five. Fifteen."
+},
+{
+"id": "hi-15",
+"hi": "पंद्रह।"
+},
+{
+"id": "nick-16",
+"en": "Sweet sixteen."
+},
+{
+"id": "en-16",
+"en": "Sixteen."
+},
+{
+"id": "end-16",
+"en": "One six. Sixteen."
+},
+{
+"id": "hi-16",
+"hi": "सोलह।"
+},
+{
+"id": "nick-17",
+"en": "Dancing queen."
+},
+{
+"id": "en-17",
+"en": "Seventeen."
+},
+{
+"id": "end-17",
+"en": "One seven. Seventeen."
+},
+{
+"id": "hi-17",
+"hi": "सत्रह।"
+},
+{
+"id": "nick-18",
+"en": "Chapters of the Gita."
+},
+{
+"id": "en-18",
+"en": "Eighteen."
+},
+{
+"id": "end-18",
+"en": "One eight. Eighteen."
+},
+{
+"id": "hi-18",
+"hi": "अठारह।"
+},
+{
+"id": "nick-19",
+"en": "Goodbye teens."
+},
+{
+"id": "en-19",
+"en": "Nineteen."
+},
+{
+"id": "end-19",
+"en": "One nine. Nineteen."
+},
+{
+"id": "hi-19",
+"hi": "उन्नीस।"
+},
+{
+"id": "nick-20",
+"en": "Twenty-twenty."
+},
+{
+"id": "en-20",
+"en": "Twenty."
+},
+{
+"id": "end-20",
+"en": "Two zero. Twenty."
+},
+{
+"id": "hi-20",
+"hi": "बीस।"
+},
+{
+"id": "nick-21",
+"en": "Key of the door."
+},
+{
+"id": "en-21",
+"en": "Twenty-one."
+},
+{
+"id": "end-21",
+"en": "Two one. Twenty-one."
+},
+{
+"id": "hi-21",
+"hi": "इक्कीस।"
+},
+{
+"id": "nick-22",
+"en": "Two little ducks."
+},
+{
+"id": "en-22",
+"en": "Twenty-two."
+},
+{
+"id": "end-22",
+"en": "Two two. Twenty-two."
+},
+{
+"id": "hi-22",
+"hi": "बाईस।"
+},
+{
+"id": "nick-23",
+"en": "Two and three, count with me."
+},
+{
+"id": "en-23",
+"en": "Twenty-three."
+},
+{
+"id": "end-23",
+"en": "Two three. Twenty-three."
+},
+{
+"id": "hi-23",
+"hi": "तेईस।"
+},
+{
+"id": "nick-24",
+"en": "Hours in a day."
+},
+{
+"id": "en-24",
+"en": "Twenty-four."
+},
+{
+"id": "end-24",
+"en": "Two four. Twenty-four."
+},
+{
+"id": "hi-24",
+"hi": "चौबीस।"
+},
+{
+"id": "nick-25",
+"en": "Silver jubilee."
+},
+{
+"id": "en-25",
+"en": "Twenty-five."
+},
+{
+"id": "end-25",
+"en": "Two five. Twenty-five."
+},
+{
+"id": "hi-25",
+"hi": "पच्चीस।"
+},
+{
+"id": "nick-26",
+"en": "Republic Day."
+},
+{
+"id": "en-26",
+"en": "Twenty-six."
+},
+{
+"id": "end-26",
+"en": "Two six. Twenty-six."
+},
+{
+"id": "hi-26",
+"hi": "छब्बीस।"
+},
+{
+"id": "nick-27",
+"en": "Stars of the nakshatra."
+},
+{
+"id": "en-27",
+"en": "Twenty-seven."
+},
+{
+"id": "end-27",
+"en": "Two seven. Twenty-seven."
+},
+{
+"id": "hi-27",
+"hi": "सत्ताईस।"
+},
+{
+"id": "nick-28",
+"en": "States of India."
+},
+{
+"id": "en-28",
+"en": "Twenty-eight."
+},
+{
+"id": "end-28",
+"en": "Two eight. Twenty-eight."
+},
+{
+"id": "hi-28",
+"hi": "अट्ठाईस।"
+},
+{
+"id": "nick-29",
+"en": "Leap year day."
+},
+{
+"id": "en-29",
+"en": "Twenty-nine."
+},
+{
+"id": "end-29",
+"en": "Two nine. Twenty-nine."
+},
+{
+"id": "hi-29",
+"hi": "उनतीस।"
+},
+{
+"id": "nick-30",
+"en": "Month is done."
+},
+{
+"id": "en-30",
+"en": "Thirty."
+},
+{
+"id": "end-30",
+"en": "Three zero. Thirty."
+},
+{
+"id": "hi-30",
+"hi": "तीस।"
+},
+{
+"id": "nick-31",
+"en": "New Year's Eve."
+},
+{
+"id": "en-31",
+"en": "Thirty-one."
+},
+{
+"id": "end-31",
+"en": "Three one. Thirty-one."
+},
+{
+"id": "hi-31",
+"hi": "इकतीस।"
+},
+{
+"id": "nick-32",
+"en": "All your teeth."
+},
+{
+"id": "en-32",
+"en": "Thirty-two."
+},
+{
+"id": "end-32",
+"en": "Three two. Thirty-two."
+},
+{
+"id": "hi-32",
+"hi": "बत्तीस।"
+},
+{
+"id": "nick-33",
+"en": "All the threes."
+},
+{
+"id": "en-33",
+"en": "Thirty-three."
+},
+{
+"id": "end-33",
+"en": "Three three. Thirty-three."
+},
+{
+"id": "hi-33",
+"hi": "तैंतीस।"
+},
+{
+"id": "nick-34",
+"en": "Ask for more."
+},
+{
+"id": "en-34",
+"en": "Thirty-four."
+},
+{
+"id": "end-34",
+"en": "Three four. Thirty-four."
+},
+{
+"id": "hi-34",
+"hi": "चौंतीस।"
+},
+{
+"id": "nick-35",
+"en": "Jump and jive."
+},
+{
+"id": "en-35",
+"en": "Thirty-five."
+},
+{
+"id": "end-35",
+"en": "Three five. Thirty-five."
+},
+{
+"id": "hi-35",
+"hi": "पैंतीस।"
+},
+{
+"id": "nick-36",
+"en": "Three dozen."
+},
+{
+"id": "en-36",
+"en": "Thirty-six."
+},
+{
+"id": "end-36",
+"en": "Three six. Thirty-six."
+},
+{
+"id": "hi-36",
+"hi": "छत्तीस।"
+},
+{
+"id": "nick-37",
+"en": "More than eleven."
+},
+{
+"id": "en-37",
+"en": "Thirty-seven."
+},
+{
+"id": "end-37",
+"en": "Three seven. Thirty-seven."
+},
+{
+"id": "hi-37",
+"hi": "सैंतीस।"
+},
+{
+"id": "nick-38",
+"en": "Christmas cake."
+},
+{
+"id": "en-38",
+"en": "Thirty-eight."
+},
+{
+"id": "end-38",
+"en": "Three eight. Thirty-eight."
+},
+{
+"id": "hi-38",
+"hi": "अड़तीस।"
+},
+{
+"id": "nick-39",
+"en": "Watch your steps."
+},
+{
+"id": "en-39",
+"en": "Thirty-nine."
+},
+{
+"id": "end-39",
+"en": "Three nine. Thirty-nine."
+},
+{
+"id": "hi-39",
+"hi": "उनतालीस।"
+},
+{
+"id": "nick-40",
+"en": "Hanuman Chalisa."
+},
+{
+"id": "en-40",
+"en": "Forty."
+},
+{
+"id": "end-40",
+"en": "Four zero. Forty."
+},
+{
+"id": "hi-40",
+"hi": "चालीस।"
+},
+{
+"id": "nick-41",
+"en": "Time for fun."
+},
+{
+"id": "en-41",
+"en": "Forty-one."
+},
+{
+"id": "end-41",
+"en": "Four one. Forty-one."
+},
+{
+"id": "hi-41",
+"hi": "इकतालीस।"
+},
+{
+"id": "nick-42",
+"en": "Ticket to the zoo."
+},
+{
+"id": "en-42",
+"en": "Forty-two."
+},
+{
+"id": "end-42",
+"en": "Four two. Forty-two."
+},
+{
+"id": "hi-42",
+"hi": "बयालीस।"
+},
+{
+"id": "nick-43",
+"en": "Up a tree."
+},
+{
+"id": "en-43",
+"en": "Forty-three."
+},
+{
+"id": "end-43",
+"en": "Four three. Forty-three."
+},
+{
+"id": "hi-43",
+"hi": "तैंतालीस।"
+},
+{
+"id": "nick-44",
+"en": "All the fours."
+},
+{
+"id": "en-44",
+"en": "Forty-four."
+},
+{
+"id": "end-44",
+"en": "Four four. Forty-four."
+},
+{
+"id": "hi-44",
+"hi": "चवालीस।"
+},
+{
+"id": "nick-45",
+"en": "Halfway there."
+},
+{
+"id": "en-45",
+"en": "Forty-five."
+},
+{
+"id": "end-45",
+"en": "Four five. Forty-five."
+},
+{
+"id": "hi-45",
+"hi": "पैंतालीस।"
+},
+{
+"id": "nick-46",
+"en": "Up to tricks."
+},
+{
+"id": "en-46",
+"en": "Forty-six."
+},
+{
+"id": "end-46",
+"en": "Four six. Forty-six."
+},
+{
+"id": "hi-46",
+"hi": "छियालीस।"
+},
+{
+"id": "nick-47",
+"en": "Year of freedom."
+},
+{
+"id": "en-47",
+"en": "Forty-seven."
+},
+{
+"id": "end-47",
+"en": "Four seven. Forty-seven."
+},
+{
+"id": "hi-47",
+"hi": "सैंतालीस।"
+},
+{
+"id": "nick-48",
+"en": "Four dozen."
+},
+{
+"id": "en-48",
+"en": "Forty-eight."
+},
+{
+"id": "end-48",
+"en": "Four eight. Forty-eight."
+},
+{
+"id": "hi-48",
+"hi": "अड़तालीस।"
+},
+{
+"id": "nick-49",
+"en": "One short of fifty."
+},
+{
+"id": "en-49",
+"en": "Forty-nine."
+},
+{
+"id": "end-49",
+"en": "Four nine. Forty-nine."
+},
+{
+"id": "hi-49",
+"hi": "उनचास।"
+},
+{
+"id": "nick-50",
+"en": "Half century."
+},
+{
+"id": "en-50",
+"en": "Fifty."
+},
+{
+"id": "end-50",
+"en": "Five zero. Fifty."
+},
+{
+"id": "hi-50",
+"hi": "पचास।"
+},
+{
+"id": "nick-51",
+"en": "Tweak of the thumb."
+},
+{
+"id": "en-51",
+"en": "Fifty-one."
+},
+{
+"id": "end-51",
+"en": "Five one. Fifty-one."
+},
+{
+"id": "hi-51",
+"hi": "इक्यावन।"
+},
+{
+"id": "nick-52",
+"en": "Weeks in a year."
+},
+{
+"id": "en-52",
+"en": "Fifty-two."
+},
+{
+"id": "end-52",
+"en": "Five two. Fifty-two."
+},
+{
+"id": "hi-52",
+"hi": "बावन।"
+},
+{
+"id": "nick-53",
+"en": "Stuck in a tree."
+},
+{
+"id": "en-53",
+"en": "Fifty-three."
+},
+{
+"id": "end-53",
+"en": "Five three. Fifty-three."
+},
+{
+"id": "hi-53",
+"hi": "तिरपन।"
+},
+{
+"id": "nick-54",
+"en": "Clean the floor."
+},
+{
+"id": "en-54",
+"en": "Fifty-four."
+},
+{
+"id": "end-54",
+"en": "Five four. Fifty-four."
+},
+{
+"id": "hi-54",
+"hi": "चौवन।"
+},
+{
+"id": "nick-55",
+"en": "All the fives."
+},
+{
+"id": "en-55",
+"en": "Fifty-five."
+},
+{
+"id": "end-55",
+"en": "Five five. Fifty-five."
+},
+{
+"id": "hi-55",
+"hi": "पचपन।"
+},
+{
+"id": "nick-56",
+"en": "Chhappan bhog."
+},
+{
+"id": "en-56",
+"en": "Fifty-six."
+},
+{
+"id": "end-56",
+"en": "Five six. Fifty-six."
+},
+{
+"id": "hi-56",
+"hi": "छप्पन।"
+},
+{
+"id": "nick-57",
+"en": "All the beans."
+},
+{
+"id": "en-57",
+"en": "Fifty-seven."
+},
+{
+"id": "end-57",
+"en": "Five seven. Fifty-seven."
+},
+{
+"id": "hi-57",
+"hi": "सत्तावन।"
+},
+{
+"id": "nick-58",
+"en": "Make them wait."
+},
+{
+"id": "en-58",
+"en": "Fifty-eight."
+},
+{
+"id": "end-58",
+"en": "Five eight. Fifty-eight."
+},
+{
+"id": "hi-58",
+"hi": "अट्ठावन।"
+},
+{
+"id": "nick-59",
+"en": "One short of sixty."
+},
+{
+"id": "en-59",
+"en": "Fifty-nine."
+},
+{
+"id": "end-59",
+"en": "Five nine. Fifty-nine."
+},
+{
+"id": "hi-59",
+"hi": "उनसठ।"
+},
+{
+"id": "nick-60",
+"en": "Seconds in a minute."
+},
+{
+"id": "en-60",
+"en": "Sixty."
+},
+{
+"id": "end-60",
+"en": "Six zero. Sixty."
+},
+{
+"id": "hi-60",
+"hi": "साठ।"
+},
+{
+"id": "nick-61",
+"en": "Baker's bun."
+},
+{
+"id": "en-61",
+"en": "Sixty-one."
+},
+{
+"id": "end-61",
+"en": "Six one. Sixty-one."
+},
+{
+"id": "hi-61",
+"hi": "इकसठ।"
+},
+{
+"id": "nick-62",
+"en": "Tickety-boo."
+},
+{
+"id": "en-62",
+"en": "Sixty-two."
+},
+{
+"id": "end-62",
+"en": "Six two. Sixty-two."
+},
+{
+"id": "hi-62",
+"hi": "बासठ।"
+},
+{
+"id": "nick-63",
+"en": "Tickle me."
+},
+{
+"id": "en-63",
+"en": "Sixty-three."
+},
+{
+"id": "end-63",
+"en": "Six three. Sixty-three."
+},
+{
+"id": "hi-63",
+"hi": "तिरसठ।"
+},
+{
+"id": "nick-64",
+"en": "Squares on a chessboard."
+},
+{
+"id": "en-64",
+"en": "Sixty-four."
+},
+{
+"id": "end-64",
+"en": "Six four. Sixty-four."
+},
+{
+"id": "hi-64",
+"hi": "चौंसठ।"
+},
+{
+"id": "nick-65",
+"en": "Stay alive."
+},
+{
+"id": "en-65",
+"en": "Sixty-five."
+},
+{
+"id": "end-65",
+"en": "Six five. Sixty-five."
+},
+{
+"id": "hi-65",
+"hi": "पैंसठ।"
+},
+{
+"id": "nick-66",
+"en": "Clickety click."
+},
+{
+"id": "en-66",
+"en": "Sixty-six."
+},
+{
+"id": "end-66",
+"en": "Six six. Sixty-six."
+},
+{
+"id": "hi-66",
+"hi": "छियासठ।"
+},
+{
+"id": "nick-67",
+"en": "Stairway to heaven."
+},
+{
+"id": "en-67",
+"en": "Sixty-seven."
+},
+{
+"id": "end-67",
+"en": "Six seven. Sixty-seven."
+},
+{
+"id": "hi-67",
+"hi": "सड़सठ।"
+},
+{
+"id": "nick-68",
+"en": "Saving grace."
+},
+{
+"id": "en-68",
+"en": "Sixty-eight."
+},
+{
+"id": "end-68",
+"en": "Six eight. Sixty-eight."
+},
+{
+"id": "hi-68",
+"hi": "अड़सठ।"
+},
+{
+"id": "nick-69",
+"en": "Same upside down."
+},
+{
+"id": "en-69",
+"en": "Sixty-nine."
+},
+{
+"id": "end-69",
+"en": "Six nine. Sixty-nine."
+},
+{
+"id": "hi-69",
+"hi": "उनहत्तर।"
+},
+{
+"id": "nick-70",
+"en": "Three score and ten."
+},
+{
+"id": "en-70",
+"en": "Seventy."
+},
+{
+"id": "end-70",
+"en": "Seven zero. Seventy."
+},
+{
+"id": "hi-70",
+"hi": "सत्तर।"
+},
+{
+"id": "nick-71",
+"en": "Bang on the drum."
+},
+{
+"id": "en-71",
+"en": "Seventy-one."
+},
+{
+"id": "end-71",
+"en": "Seven one. Seventy-one."
+},
+{
+"id": "hi-71",
+"hi": "इकहत्तर।"
+},
+{
+"id": "nick-72",
+"en": "Six dozen."
+},
+{
+"id": "en-72",
+"en": "Seventy-two."
+},
+{
+"id": "end-72",
+"en": "Seven two. Seventy-two."
+},
+{
+"id": "hi-72",
+"hi": "बहत्तर।"
+},
+{
+"id": "nick-73",
+"en": "Queen bee."
+},
+{
+"id": "en-73",
+"en": "Seventy-three."
+},
+{
+"id": "end-73",
+"en": "Seven three. Seventy-three."
+},
+{
+"id": "hi-73",
+"hi": "तिहत्तर।"
+},
+{
+"id": "nick-74",
+"en": "Candy store."
+},
+{
+"id": "en-74",
+"en": "Seventy-four."
+},
+{
+"id": "end-74",
+"en": "Seven four. Seventy-four."
+},
+{
+"id": "hi-74",
+"hi": "चौहत्तर।"
+},
+{
+"id": "nick-75",
+"en": "Amrit Mahotsav."
+},
+{
+"id": "en-75",
+"en": "Seventy-five."
+},
+{
+"id": "end-75",
+"en": "Seven five. Seventy-five."
+},
+{
+"id": "hi-75",
+"hi": "पचहत्तर।"
+},
+{
+"id": "nick-76",
+"en": "Seventy-six trombones."
+},
+{
+"id": "en-76",
+"en": "Seventy-six."
+},
+{
+"id": "end-76",
+"en": "Seven six. Seventy-six."
+},
+{
+"id": "hi-76",
+"hi": "छिहत्तर।"
+},
+{
+"id": "nick-77",
+"en": "All the sevens."
+},
+{
+"id": "en-77",
+"en": "Seventy-seven."
+},
+{
+"id": "end-77",
+"en": "Seven seven. Seventy-seven."
+},
+{
+"id": "hi-77",
+"hi": "सतहत्तर।"
+},
+{
+"id": "nick-78",
+"en": "Heaven's gate."
+},
+{
+"id": "en-78",
+"en": "Seventy-eight."
+},
+{
+"id": "end-78",
+"en": "Seven eight. Seventy-eight."
+},
+{
+"id": "hi-78",
+"hi": "अठहत्तर।"
+},
+{
+"id": "nick-79",
+"en": "One more time."
+},
+{
+"id": "en-79",
+"en": "Seventy-nine."
+},
+{
+"id": "end-79",
+"en": "Seven nine. Seventy-nine."
+},
+{
+"id": "hi-79",
+"hi": "उनासी।"
+},
+{
+"id": "nick-80",
+"en": "Around the world."
+},
+{
+"id": "en-80",
+"en": "Eighty."
+},
+{
+"id": "end-80",
+"en": "Eight zero. Eighty."
+},
+{
+"id": "hi-80",
+"hi": "अस्सी।"
+},
+{
+"id": "nick-81",
+"en": "Stop and run."
+},
+{
+"id": "en-81",
+"en": "Eighty-one."
+},
+{
+"id": "end-81",
+"en": "Eight one. Eighty-one."
+},
+{
+"id": "hi-81",
+"hi": "इक्यासी।"
+},
+{
+"id": "nick-82",
+"en": "Straight on through."
+},
+{
+"id": "en-82",
+"en": "Eighty-two."
+},
+{
+"id": "end-82",
+"en": "Eight two. Eighty-two."
+},
+{
+"id": "hi-82",
+"hi": "बयासी।"
+},
+{
+"id": "nick-83",
+"en": "World Cup year."
+},
+{
+"id": "en-83",
+"en": "Eighty-three."
+},
+{
+"id": "end-83",
+"en": "Eight three. Eighty-three."
+},
+{
+"id": "hi-83",
+"hi": "तिरासी।"
+},
+{
+"id": "nick-84",
+"en": "Seven dozen."
+},
+{
+"id": "en-84",
+"en": "Eighty-four."
+},
+{
+"id": "end-84",
+"en": "Eight four. Eighty-four."
+},
+{
+"id": "hi-84",
+"hi": "चौरासी।"
+},
+{
+"id": "nick-85",
+"en": "Staying alive."
+},
+{
+"id": "en-85",
+"en": "Eighty-five."
+},
+{
+"id": "end-85",
+"en": "Eight five. Eighty-five."
+},
+{
+"id": "hi-85",
+"hi": "पचासी।"
+},
+{
+"id": "nick-86",
+"en": "Between the sticks."
+},
+{
+"id": "en-86",
+"en": "Eighty-six."
+},
+{
+"id": "end-86",
+"en": "Eight six. Eighty-six."
+},
+{
+"id": "hi-86",
+"hi": "छियासी।"
+},
+{
+"id": "nick-87",
+"en": "Nearly in heaven."
+},
+{
+"id": "en-87",
+"en": "Eighty-seven."
+},
+{
+"id": "end-87",
+"en": "Eight seven. Eighty-seven."
+},
+{
+"id": "hi-87",
+"hi": "सत्तासी।"
+},
+{
+"id": "nick-88",
+"en": "All the eights."
+},
+{
+"id": "en-88",
+"en": "Eighty-eight."
+},
+{
+"id": "end-88",
+"en": "Eight eight. Eighty-eight."
+},
+{
+"id": "hi-88",
+"hi": "अट्ठासी।"
+},
+{
+"id": "nick-89",
+"en": "Nearly there."
+},
+{
+"id": "en-89",
+"en": "Eighty-nine."
+},
+{
+"id": "end-89",
+"en": "Eight nine. Eighty-nine."
+},
+{
+"id": "hi-89",
+"hi": "नवासी।"
+},
+{
+"id": "nick-90",
+"en": "Top of the house."
+},
+{
+"id": "en-90",
+"en": "Ninety."
+},
+{
+"id": "end-90",
+"en": "Nine zero. Ninety."
+},
+{
+"id": "hi-90",
+"hi": "नब्बे।"
+},
+{
+"id": "en-start",
+"en": "Is everyone ready? Here comes the first number."
+},
+{
+"id": "hi-start",
+"hi": "सब तैयार हैं? पहला नंबर आ रहा है।"
+},
+{
+"id": "en-empty",
+"en": "That was the last number. The bag is empty!"
+},
+{
+"id": "hi-empty",
+"hi": "यह आख़िरी नंबर था। थैली खाली हो गई!"
+},
+{
+"id": "en-early",
+"en": "Early five! We have a winner!"
+},
+{
+"id": "hi-early",
+"hi": "पहले पाँच! बधाई हो!"
+},
+{
+"id": "en-corners",
+"en": "Four corners! We have a winner!"
+},
+{
+"id": "hi-corners",
+"hi": "चारों कोने! बधाई हो!"
+},
+{
+"id": "en-top",
+"en": "Top line! We have a winner!"
+},
+{
+"id": "hi-top",
+"hi": "ऊपर की लाइन! बधाई हो!"
+},
+{
+"id": "en-middle",
+"en": "Middle line! We have a winner!"
+},
+{
+"id": "hi-middle",
+"hi": "बीच की लाइन! बधाई हो!"
+},
+{
+"id": "en-bottom",
+"en": "Bottom line! We have a winner!"
+},
+{
+"id": "hi-bottom",
+"hi": "नीचे की लाइन! बधाई हो!"
+},
+{
+"id": "en-full",
+"en": "Full house! We have a winner!"
+},
+{
+"id": "hi-full",
+"hi": "फुल हाउस! बधाई हो!"
+}
+]

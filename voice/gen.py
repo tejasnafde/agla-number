@@ -23,15 +23,18 @@ def speak(text, locale, voice):
                 sys.exit(f"{voice} {locale}: HTTP {e.code} {e.read()[:300]}")
             time.sleep(8 * (attempt + 1))
 
+flat = "samples" not in sys.argv[1]  # the audition page wants en/ and hi/ folders, the app wants one folder a voice
 chars = 0
 for v in voices:
     for line in lines:
         for lang in ("en", "hi"):
-            f = out / v / lang / f"{line['id']}.mp3"
+            f = out / v / (f"{line['id']}.mp3" if flat else f"{lang}/{line['id']}.mp3")
             if lang not in line or f.exists():
                 continue
             f.parent.mkdir(parents=True, exist_ok=True)
             wav = speak(line[lang], lang + "-IN", v)
             chars += len(line[lang])
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-af", FX, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", str(f)], input=wav, check=True)
+            part = f.with_suffix(".part.mp3")  # a stopped run never leaves half a clip
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-af", FX, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "40k", str(part)], input=wav, check=True)
+            part.replace(f)
 print("characters sent", chars)
