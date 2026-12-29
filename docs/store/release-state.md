@@ -14,12 +14,15 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | iPhone | `ca-app-pub-8366452176995091~8615209659` | `ca-app-pub-8366452176995091/5968865013` | `ca-app-pub-8366452176995091/3718106192` |
 
 - The app still uses Google's TEST ids (`app.json`, `src/ads.ts`). The owner has not approved the real ones.
-- Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it.
+- Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
+  `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
 - Apple: bundle id registered, record `VMV3TD588S`. No app record yet: it needs the Account Holder's web login.
 - Name search: `docs/name-check.md`. Voices and their licence: `voice/README.md`.
 
 ## Done
 
+- Dock build of `36470ed`: typecheck, tests, `D:\a\tambola-36470ed.apk` (test this one) and `.aab`. The bundle signs with
+  `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36). It has TEST ad ids: rebuild before upload.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).
 
