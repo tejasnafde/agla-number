@@ -3,13 +3,14 @@
 // Nothing is requested before Google's consent form allows it.
 import { Platform } from 'react-native';
 import { create } from 'zustand';
+import { TEST_ADS } from './testAds';
 
-// Development builds use Google's public test units. Test release builds only on the registered test phone; never tap a real ad.
-const ios = Platform.OS === 'ios';
-export const BANNER = __DEV__
+// Development and test phone builds use Google's public test units; only store bundles use the real ones. Never tap a real ad.
+const ios = Platform.OS === 'ios', test = __DEV__ || TEST_ADS;
+export const BANNER = test
   ? (ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111')
   : (ios ? 'ca-app-pub-8366452176995091/5968865013' : 'ca-app-pub-8366452176995091/6352008391');
-const FULL = __DEV__
+const FULL = test
   ? (ios ? 'ca-app-pub-3940256099942544/4411468910' : 'ca-app-pub-3940256099942544/1033173712')
   : (ios ? 'ca-app-pub-8366452176995091/3718106192' : 'ca-app-pub-8366452176995091/5358490922');
 

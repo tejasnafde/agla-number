@@ -14,7 +14,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | iPhone | `ca-app-pub-8366452176995091~8615209659` | `ca-app-pub-8366452176995091/5968865013` | `ca-app-pub-8366452176995091/3718106192` |
 
 - The owner approved the real ids on 2026-12-29. Release builds use them (`app.json`, `src/ads.ts`); development builds use Google's test units.
-  So a release APK shows real ads on any phone that is not a registered AdMob test device: install it on the M30s only.
+  For a phone, use `scripts/dock.sh apk`: it builds `tambola-<sha>-testads.apk` with test units (owner, 2026-12-29: test ads only on the M30s).
+  `scripts/dock.sh aab` also leaves a `-REALADS.apk`; do not install that one.
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
   `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
 - Apple: bundle id registered, record `VMV3TD588S`. No app record yet: it needs the Account Holder's web login.
@@ -22,7 +23,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Done
 
-- Dock build of `b987e82`: typecheck, tests, `D:\a\tambola-b987e82.apk` (M30s only: real ads) and `.aab`. The bundle signs with
+- Dock build of `a4b9704`: typecheck, tests, store bundle `D:\a\tambola-a4b9704.aab` (the APK of the same name has real ads: do not install). The bundle signs with
   `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36); the real Android ad ids are inside.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).

@@ -1,6 +1,6 @@
 # Runs on dock (Windows) under the shared lock. Sent and started by scripts/dock.sh.
 # __MODE__ is "check" (install, typecheck, tests), "apk" (the same, then an Android release APK for a
-# test phone) or "aab" (the APK and a store bundle, both for 32 and 64 bit ARM phones).
+# test phone, with test ads) or "aab" (the APK and a store bundle, both for 32 and 64 bit ARM phones).
 # Everything lives on D: (D:\a\tb and the shared D:\a caches); C: has little room.
 $ErrorActionPreference = 'Continue'
 [System.Diagnostics.Process]::GetCurrentProcess().PriorityClass = 'BelowNormal'
@@ -43,6 +43,8 @@ $vit = $LASTEXITCODE; L "vitest exit $vit"
 if ($tsc -ne 0 -or $vit -ne 0) { Fail 'check-failed' }
 if ($mode -eq 'check') { L 'gate exit ok'; Get-Content $log -Tail 25; exit 0 }
 
+# A test phone must never see a real ad. The next checkout -f puts the file back.
+if ($mode -eq 'apk') { (Get-Content src\testAds.ts -Raw).Replace('boolean = false', 'boolean = true') | Set-Content src\testAds.ts -NoNewline; if (-not (Select-String -Quiet 'boolean = true' src\testAds.ts)) { Fail 'test-ads' } }
 $env:NODE_ENV = 'production'
 cmd /c "npx expo prebuild -p android --clean --no-install 2>&1" | ForEach-Object { L $_ }
 L "prebuild exit $LASTEXITCODE"; if ($LASTEXITCODE -ne 0) { Fail 'prebuild' }
@@ -79,8 +81,9 @@ cmd /c "gradlew.bat $common --max-workers=1 :app:assembleRelease 2>&1" | ForEach
 L "gradle exit $LASTEXITCODE $(Get-Date)"; if ($LASTEXITCODE -ne 0) { Fail 'assemble' }
 # The APK carries the debug signature: fine for a test phone, not for a store.
 $apk = Get-ChildItem app\build\outputs\apk\release\*.apk | Select-Object -First 1
-Copy-Item $apk.FullName "D:\a\tambola-$head.apk" -Force
-L "apk D:\a\tambola-$head.apk $($apk.Length)"
+$name = if ($mode -eq 'apk') { "D:\a\tambola-$head-testads.apk" } else { "D:\a\tambola-$head-REALADS.apk" }
+Copy-Item $apk.FullName $name -Force
+L "apk $name $($apk.Length)"
 if ($mode -eq 'aab') {
   cmd /c "gradlew.bat $common --max-workers=1 :app:bundleRelease 2>&1" | ForEach-Object { L $_ }
   L "bundle-aab exit $LASTEXITCODE $(Get-Date)"; if ($LASTEXITCODE -ne 0) { Fail 'aab' }
