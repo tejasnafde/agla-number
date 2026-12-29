@@ -1,0 +1,8 @@
+[
+ {"id":"start","title":"Before the first number","en":"Is everyone ready? Here comes the first number.","hi":"सब तैयार हैं? पहला नंबर आ रहा है।"},
+ {"id":"n7","title":"7","en":"Lucky seven. Number seven.","hi":"नंबर सात।"},
+ {"id":"n22","title":"22","en":"Two little ducks. Two two, twenty-two.","hi":"दो दो, बाईस।"},
+ {"id":"n47","title":"47","en":"Year of freedom. Four seven, forty-seven.","hi":"चार सात, सैंतालीस।"},
+ {"id":"n90","title":"90","en":"Top of the board. Nine zero, ninety.","hi":"नौ शून्य, नब्बे।"},
+ {"id":"win","title":"Full house","en":"Full house! We have a winner!","hi":"फुल हाउस! बधाई हो!"}
+]
