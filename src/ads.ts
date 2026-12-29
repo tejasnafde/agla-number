@@ -83,13 +83,15 @@ export async function checkConsentOnly(): Promise<void> {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require('react-native-google-mobile-ads') as Mod;
     const info = await mod.AdsConsent.requestInfoUpdate();
+    useAds.setState({ mod, choices: info.privacyOptionsRequirementStatus === 'REQUIRED' });
     await reportConsent(mod, info.status);
   } catch { /* offline: telemetry stays as it was */ }
 }
-export async function changeAdChoices(): Promise<void> {
+/** `ads` is false when ads are removed: the answer then only counts for telemetry, and no ad code starts. */
+export async function changeAdChoices(ads: boolean): Promise<void> {
   const { mod } = useAds.getState();
   if (!mod) return;
-  try { await mod.AdsConsent.showPrivacyOptionsForm(); await applyConsent(mod); } catch { /* the form can be opened again */ }
+  try { await mod.AdsConsent.showPrivacyOptionsForm(); if (ads) await applyConsent(mod); else await reportConsent(mod, (await mod.AdsConsent.getConsentInfo()).status); } catch { /* the form can be opened again */ }
 }
 /** Shows the loaded ad and calls `done` when it closes. False, without calling `done`, when no ad is ready. */
 export function showAd(done: () => void): boolean {

@@ -55,7 +55,7 @@ export function Settings() {
         <Row label={t('problem')} onPress={() => void openMail('Problem').then((ok) => setNoMail(!ok))} />
         {noMail ? <NoMail /> : null}
         {store ? <Row label={t('rate')} onPress={() => open(store)} /> : null}
-        {choices && !s.noAds ? <Row label={t('adChoices')} onPress={() => void changeAdChoices()} /> : null}
+        {choices ? <Row label={t('adChoices')} onPress={() => void changeAdChoices(!s.noAds)} /> : null}
         <Row label={t('privacy')} onPress={() => open(BRAND.privacy)} />
         <Row label={t('licences')} onPress={() => go('licences')} />
         <T size={15} style={{ paddingVertical: 12, borderTopWidth: 1.5, borderTopColor: '#2A0A2022' }}>{t('fun')}</T>
