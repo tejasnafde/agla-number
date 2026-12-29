@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { HI, NICK, WINS, WORDS, afterGame, alreadyWon, calledIn, cellsFor, checkClaim, clipsFor, en, finishedBy, fixedClip, makeSheet, newGame, nextPlayer, rng, ticketFor, tidyCode, validGame } from './logic';
+import { HI, NICK, WINS, WORDS, afterGame, alreadyWon, calledIn, cellsFor, checkClaim, clipsFor, en, finishedBy, fixedClip, makeSheet, newGame, nextPlayer, ownsNoAds, rng, showOffer, ticketFor, tidyCode, validGame, whyNotBought } from './logic';
 
 describe('tickets', () => {
   it('follows the rules on every sheet the app can make', () => {
@@ -108,5 +108,19 @@ describe('voices', () => {
     for (let n = 1; n <= 90; n++) for (const lang of ['both', 'en', 'hi'] as const) for (const nick of [true, false]) for (const digits of [true, false]) clipsFor(n, { lang, nick, digits }).forEach((c) => want.add(c));
     expect(src.length).toBe(4);
     for (const voice of src) expect([...want].filter((c) => !voice.includes(`'${c}': `))).toEqual([]);
+  });
+});
+
+describe('remove ads', () => {
+  it('is owned only while the store lists no_ads as active', () => {
+    expect(ownsNoAds({ no_ads: { isActive: true } })).toBe(true);
+    for (const x of [{}, { premium: {} }, { NO_ADS: {} }]) expect(ownsNoAds(x)).toBe(false);
+  });
+  it('is offered only with a price, and never to somebody who paid', () => {
+    expect(showOffer('₹150.00', false)).toBe(true);
+    for (const [p, owned] of [[null, false], ['', false], ['₹150.00', true], [null, true]] as const) expect(showOffer(p, owned)).toBe(false);
+  });
+  it('tells a cancelled, a pending and a failed payment apart', () => {
+    expect([{ userCancelled: true }, { code: '1' }, { code: '20' }, { code: '6' }, { code: '10' }, {}].map(whyNotBought)).toEqual(['cancelled', 'cancelled', 'pending', 'owned', 'failed', 'failed']);
   });
 });

@@ -18,9 +18,11 @@ export interface Settings {
   sheet: string | null; made: number; players: Player[]; marks: Record<string, number[]>;
   /** Games played to a real end, for the review prompt. */
   finished: number;
+  /** "Remove ads" is bought. RevenueCat has the last word; this copy works offline. */
+  noAds: boolean;
 }
 const phoneHindi = (() => { try { return Intl.DateTimeFormat().resolvedOptions().locale.startsWith('hi'); } catch { return false; } })();
-const DEFAULTS: Settings = { seen: false, ui: phoneHindi ? 'hi' : 'en', lang: 'both', nick: true, digits: true, voice: '', mode: 'tap', speed: 8, wins: [...WINS], sheet: null, made: 0, players: [], marks: {}, finished: 0 };
+const DEFAULTS: Settings = { seen: false, ui: phoneHindi ? 'hi' : 'en', lang: 'both', nick: true, digits: true, voice: '', mode: 'tap', speed: 8, wins: [...WINS], sheet: null, made: 0, players: [], marks: {}, finished: 0, noAds: false };
 
 const settings: Settings = { ...DEFAULTS, ...getJSON<Partial<Settings>>('settings', {}) };
 const saved = getJSON<unknown>('game', null);
@@ -32,6 +34,8 @@ interface State {
   /** The next screen while its cloth spreads. */
   pending: { route: Route; arg: Arg } | null;
   s: Settings; game: Game | null; paused: boolean; toast: string; hadError: boolean;
+  /** The store's own price text for "Remove ads". Null until the store answers, which hides the offer. */
+  price: string | null;
   go: (route: Route, arg?: Arg) => void;
   arrive: () => void;
   save: (p: Partial<Settings>) => void;
@@ -41,7 +45,7 @@ interface State {
 export const useApp = create<State>((set, get) => ({
   // Start where the family stopped: a game in progress opens on its own number, paused.
   route: !settings.seen ? 'first' : waiting ? 'call' : 'home', arg: { back: waiting }, nonce: 0, pending: null,
-  s: settings, game, paused: settings.mode === 'auto', toast: '', hadError: false,
+  s: settings, game, paused: settings.mode === 'auto', toast: '', hadError: false, price: null,
   go: (route, arg = {}) => { hush(); set({ pending: { route, arg }, toast: '' }); },
   arrive: () => { const p = get().pending; if (p) set((s) => ({ ...p, pending: null, nonce: s.nonce + 1 })); },
   save: (p) => { const s = { ...get().s, ...p }; set({ s }); setJSON('settings', s); },
@@ -83,7 +87,7 @@ export function done(): void {
   const finished = st().s.finished + 1;
   st().save({ finished });
   if (afterGame(finished, st().hadError) === 'review') { home(); setTimeout(() => void askForReview(), 900); return; }
-  if (!showAd(home)) home();
+  if (st().s.noAds || !showAd(home)) home();
 }
 export function addPlayer(name: string): void {
   const { s, game: g } = st();

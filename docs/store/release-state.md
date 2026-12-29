@@ -32,24 +32,44 @@ Updated 2026-12-29. Read this first when you pick the release up again.
   the navigation bar.
   **Not tested:** no network, a real incoming call, the review prompt at game 3 (Play shows it only to store installs), any iPhone.
   Nobody has judged how natural the Hindi voices sound.
-- **Play draft:** privacy policy, ads, sign-in, target audience 18 and over (the owner has not confirmed this), data safety (`data-safety.csv`), advertising id, category Board,
-  contact email, listing text, icon, feature graphic, seven screenshots (`shots/`). Read back after a reload.
+- **Play draft:** privacy policy, ads, sign-in, target audience 13-15, 16-17 and 18+ (owner, 2026-12-29; not under 13: Families policy), data safety (`data-safety.csv`), advertising id, category Board,
+  contact email, listing text, icon, feature graphic, seven screenshots (`shots/`). Final Save done; the icon and feature
+  graphic carry the AI label (owner said yes), the screenshots do not. Ads are capped at rating G in `src/ads.ts`.
   An upload to the asset library is not enough: "Attach to listing", then "Save as draft".
 - **App Store draft:** version 1.0.0 with manual release, text, keywords, categories Board and Family, copyright, price free, seven screenshots
   (`shots-ios/`, from the browser build of the same code: no iPhone has run the app). The support link is the privacy page; it shows a contact address.
 - Privacy policy `https://tn07.dev/privacy#agla-number` is live. Settings > Licences: run `scripts/licences.cjs` on dock again when a package is added.
 - Pictures: `scripts/gen-icon.mjs` and `scripts/gen-shots.mjs` (original art; Yatra One and Anek Latin, SIL Open Font License).
 
+## Remove ads (owner, 2026-12-29: in the first release)
+
+- One-time purchase, about INR 150, removes the banner and the full-screen ad, unlocks nothing else. Code: `src/purchases.ts`, rules and tests in
+  `src/logic.ts`; rows in Settings and a link on the results. Hidden until the store gives a price.
+- RevenueCat (free plan): project `e2a6bc56`, Play app `app33c649294f`, entitlement `no_ads`, product `aglanumber_remove_ads` (non-consumable),
+  offering `default` with the lifetime package. The public Android key is in `app.json`.
+- App Store Connect: product `6853766831`, English and Hindi, INR 150 as the base price, other countries follow Apple's own conversion. Draft: a review screenshot is missing.
+- Data safety (saved, not sent) and `data-safety.csv`: purchase history, collected, optional, app functionality. Use the same for App Privacy.
+- Not done:
+  - Google service account key for RevenueCat: approved, Nautanki makes one key for both apps. Do not make a second. The Apple in-app purchase key waits for the iPhone build. RevenueCat does not save the App Store app
+    without the Apple key, so there is no public iPhone key and the offer is hidden on iPhone.
+  - The Play product: Play needs an uploaded bundle with billing first.
+  - Privacy page: commit `d58e9b0` on branch `privacy/agla-number-remove-ads` of tejasnafde.github.io, local only. Publish it before the release.
+  - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
+  - Content rating form: the in-app purchases answer is Yes (the owner fills it in).
+
 ## Not done
 
 Owner decides:
 - "Go" for review, on each store. Nothing has been sent.
-- Play content rating (IARC terms; answer the simulated gambling question with care: numbers game, no stakes), the AI-made asset label, the audience.
+- **Play content rating: the owner fills it in by hand.** Section 3 of the IARC terms restricts automated scripts in the rating tool (2026-12-29), so no agent
+  or script does it. Simulated gambling question: a numbers game, no stakes. On that day Play already said the ESRB rating was "'teen' or higher".
 - Trademark search on IP India: nine searches (`docs/name-check.md`).
-- An iPhone build on EAS (not approved yet).
+- An iPhone build (not approved yet).
 
 Then:
-- Store bundle from `cfc60d2` or later: sign, `greenlight playscan --aab`, upload as a draft internal release. `a4b9704.aab` is too old.
+- Analytics, crash reports and error boundaries: copy the shared version from Nautanki, events in `docs/events.md`. No final build before that.
+- The repository is public (`tejasnafde/agla-number`): run gitleaks before every push; logs and artifacts are public too.
+- Store bundle with the remove-ads code, built by the shared GitHub Actions workflow (wait for it; no EAS, nothing on dock), signed on the Mac: sign, `greenlight playscan --aab`, upload as a draft internal release. `a4b9704.aab` is too old.
 - App Store: age rating, App Privacy (map from `data-safety.csv`), content rights, countries (China mainland needs extra filings), review contact with phone.
 - `play-publisher@teejayproject` release access to this app only.
 - After release: store links in `src/brand.ts` and AdMob, review notification emails.

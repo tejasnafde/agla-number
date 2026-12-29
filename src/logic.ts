@@ -123,3 +123,15 @@ export const fixedClip = (id: 'start' | 'empty' | WinKey, lang: Lang): string =>
 export function afterGame(finished: number, hadError: boolean): 'review' | 'ad' {
   return !hadError && (finished === 3 || finished === 15) ? 'review' : 'ad';
 }
+
+/* ---- the "remove ads" purchase ---- */
+/** RevenueCat lists an entitlement as active only while it is owned, so a refund takes it away again. */
+export const ownsNoAds = (active: Record<string, unknown>): boolean => Object.prototype.hasOwnProperty.call(active, 'no_ads');
+/** The offer shows only with a price from the store, and only to somebody who has not paid. */
+export const showOffer = (price: string | null, noAds: boolean): price is string => !!price && !noAds;
+export type Bought = 'owned' | 'none' | 'cancelled' | 'pending' | 'failed';
+/** What an error from the store means. The codes are RevenueCat's: 1 cancelled, 6 already owned, 20 payment still pending. */
+export function whyNotBought(e: { code?: string; userCancelled?: boolean | null }): Bought {
+  if (e.userCancelled || e.code === '1') return 'cancelled';
+  return e.code === '6' ? 'owned' : e.code === '20' ? 'pending' : 'failed';
+}

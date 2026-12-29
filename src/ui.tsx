@@ -6,6 +6,7 @@ import { BANNER, useAds } from './ads';
 import { Icon } from './draw';
 import { t } from './i18n';
 import type { Ticket as TicketT } from './logic';
+import { useApp } from './store';
 import { C, F, PAPER } from './theme';
 
 export const useSmall = () => { const { width, height } = useWindowDimensions(); return Math.max(width, height) < 700; };
@@ -36,15 +37,15 @@ export function Rise({ i = 0, children, style, delay = 60 }: { i?: number; child
   return <Animated.View style={[style, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] }]}>{children}</Animated.View>;
 }
 export function Screen({ bg, children, banner, style }: { bg: string; children: React.ReactNode; banner?: boolean; style?: StyleProp<ViewStyle> }) {
-  const ins = useSafeAreaInsets();
+  const ins = useSafeAreaInsets(), noAds = useApp((x) => x.s.noAds), strip = banner && !noAds;
   return (
     <View style={{ flex: 1, backgroundColor: bg, paddingTop: ins.top + 6 }}>
       {/* Android draws edge to edge, so the window does not shrink for the keyboard: the content moves up itself. The ad strip stays under it. */}
       {/* It sets its own paddingBottom, so the room for the navigation bar is on the view inside. */}
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-        <View style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: banner ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</View>
+        <View style={[{ flex: 1, paddingHorizontal: 20, paddingBottom: strip ? 10 : Math.max(ins.bottom, 14) + 4 }, style]}>{children}</View>
       </KeyboardAvoidingView>
-      {banner ? <Banner bottom={ins.bottom} /> : null}
+      {strip ? <Banner bottom={ins.bottom} /> : null}
     </View>
   );
 }

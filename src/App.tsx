@@ -9,6 +9,7 @@ import { Animated, BackHandler, Easing, View, useWindowDimensions } from 'react-
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initAds } from './ads';
 import { t } from './i18n';
+import { initPurchases } from './purchases';
 import { Call } from './screens/Call';
 import { Check, Claim, Paper, Who, Win } from './screens/Claim';
 import { First, Home, Setup } from './screens/Home';
@@ -50,12 +51,13 @@ class Catch extends React.Component<{ children: React.ReactNode }, { bad: boolea
 
 export default function App() {
   const [loaded, fontError] = useFonts({ YatraOne_400Regular, AnekDevanagari_500Medium, AnekDevanagari_600SemiBold, AnekDevanagari_700Bold, AnekDevanagari_800ExtraBold });
-  const route = useApp((s) => s.route), nonce = useApp((s) => s.nonce), ui = useApp((s) => s.s.ui), seen = useApp((s) => s.s.seen);
+  const route = useApp((s) => s.route), nonce = useApp((s) => s.nonce), ui = useApp((s) => s.s.ui), seen = useApp((s) => s.s.seen), noAds = useApp((s) => s.s.noAds);
   // The phone lies on a table between calls: it stays awake while the app is open.
   useKeepAwake();
   // Upright everywhere; only the room view on the calling screen unlocks sideways.
   useEffect(() => { void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, []);
-  useEffect(() => { if (seen) void initAds(); }, [seen]);
+  useEffect(() => { if (seen && !noAds) void initAds(); }, [seen, noAds]);
+  useEffect(() => { if (seen) void initPurchases(); }, [seen]);
   useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', goBack); return () => sub.remove(); }, []);
   // Set again on every screen: a sheet or the phone's share menu can leave the wrong colour behind.
   const bar = CLOTH[route] === C.rani || CLOTH[route] === C.teal ? 'light' : 'dark';
