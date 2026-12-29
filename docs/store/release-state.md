@@ -26,6 +26,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
   `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36); the real Android ad ids are inside.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).
+- Privacy policy `https://tn07.dev/privacy#agla-number` is live (tejasnafde.github.io PR 60, deployed by hand 2026-12-29).
 - Settings > Licences. Run `scripts/licences.cjs` on dock again when a package is added.
 
 ## Not done
@@ -33,7 +34,6 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 - Nothing has run on a phone. Test on the Galaxy M30s only; never tap a real ad.
 - Play app record: the owner ticks the declarations and clicks Create app.
 - App Store app record, then an iPhone build on EAS.
-- Privacy policy section `#agla-number`: tejasnafde.github.io PR 60, stacked on PR 59. Merge 59, retarget 60 to `main`, merge.
 - Screenshots from the M30s, content rating (answer the simulated gambling question with care: numbers game, no stakes),
   data safety (ads: advertising id and device ids go to Google), ads declaration: yes, target audience: not children.
 - `play-publisher@teejayproject` release access to this app only.
