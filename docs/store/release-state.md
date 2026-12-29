@@ -22,18 +22,18 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 
 ## Done
 
-- Dock build of `091fd50`: typecheck, tests, `D:\a\tambola-091fd50.apk` (test this one) and `.aab`. The bundle signs with
-  `scripts/sign-aab.sh`; signing and `greenlight playscan --aab` (0 warnings, targetSdk 36) were run on `36470ed`, one commit earlier. It has TEST ad ids: a build with the real ones comes after it.
+- Dock build of `b987e82`: typecheck, tests, `D:\a\tambola-b987e82.apk` (M30s only: real ads) and `.aab`. The bundle signs with
+  `scripts/sign-aab.sh`; `greenlight playscan --aab` found 0 warnings (targetSdk 36); the real Android ad ids are inside.
 - Listing text `listing.json`; Play icon and feature graphic from `scripts/gen-icon.mjs`
   (original art; fonts Yatra One and Anek Latin, SIL Open Font License).
+- Settings > Licences. Run `scripts/licences.cjs` on dock again when a package is added.
 
 ## Not done
 
 - Nothing has run on a phone. Test on the Galaxy M30s only; never tap a real ad.
 - Play app record: the owner ticks the declarations and clicks Create app.
 - App Store app record, then an iPhone build on EAS.
-- Privacy policy section `#agla-number` on tn07.dev (ads by Google, the feedback email, no account). `src/brand.ts` links the general page until then.
-- Open source and font licence notices inside the app.
+- Privacy policy section `#agla-number`: tejasnafde.github.io PR 60, stacked on PR 59. Merge 59, retarget 60 to `main`, merge.
 - Screenshots from the M30s, content rating (answer the simulated gambling question with care: numbers game, no stakes),
   data safety (ads: advertising id and device ids go to Google), ads declaration: yes, target audience: not children.
 - `play-publisher@teejayproject` release access to this app only.

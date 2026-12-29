@@ -7,6 +7,7 @@ import { changeAdChoices, useAds } from '../ads';
 import { BRAND } from '../brand';
 import { Flower } from '../draw';
 import { t, winHow, winName } from '../i18n';
+import licences from '../licences.json';
 import { WINS } from '../logic';
 import { done, useApp } from '../store';
 import { C } from '../theme';
@@ -42,9 +43,20 @@ export function Settings() {
         {store ? <Row label={t('rate')} onPress={() => open(store)} /> : null}
         {choices ? <Row label={t('adChoices')} onPress={() => void changeAdChoices()} /> : null}
         <Row label={t('privacy')} onPress={() => open(BRAND.privacy)} />
+        <Row label={t('licences')} onPress={() => go('licences')} />
         <T size={15} style={{ paddingVertical: 12, borderTopWidth: 1.5, borderTopColor: '#2A0A2022' }}>{t('fun')}</T>
         <T size={14} style={{ opacity: 0.75 }}>{BRAND.name} {BRAND.version}</T>
       </Scroll>
+    </Screen>
+  );
+}
+/** Licence texts of the packages and fonts inside the app. The list is made by scripts/licences.cjs. */
+export function Licences() {
+  const go = useApp((x) => x.go), [open, setOpen] = useState(-1);
+  return (
+    <Screen bg={C.haldi}>
+      <Head title={t('licences')} onBack={() => go('settings')} />
+      <Scroll>{licences.map((x, i) => <View key={x.names}><Row label={x.names} onPress={() => setOpen(open === i ? -1 : i)} />{open === i ? <T size={13} lh={1.4} style={{ paddingBottom: 14 }}>{x.text}</T> : null}</View>)}</Scroll>
     </Screen>
   );
 }

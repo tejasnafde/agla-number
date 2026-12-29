@@ -6,7 +6,7 @@ import { showAd } from './ads';
 import { askForReview } from './review';
 import { hush } from './sound';
 
-export type Route = 'first' | 'home' | 'setup' | 'settings' | 'help' | 'results' | 'call' | 'claim' | 'who' | 'check' | 'paper' | 'win' | 'tickets' | 'ticket' | 'code' | 'play';
+export type Route = 'first' | 'home' | 'setup' | 'settings' | 'help' | 'licences' | 'results' | 'call' | 'claim' | 'who' | 'check' | 'paper' | 'win' | 'tickets' | 'ticket' | 'code' | 'play';
 export interface Arg { k?: WinKey; i?: number; code?: string; name?: string; n?: number | null; ask?: boolean; back?: boolean }
 
 export interface Settings {

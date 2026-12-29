@@ -12,15 +12,15 @@ import { t } from './i18n';
 import { Call } from './screens/Call';
 import { Check, Claim, Paper, Who, Win } from './screens/Claim';
 import { First, Home, Setup } from './screens/Home';
-import { Help, NoMail, Results, Settings, mail } from './screens/Settings';
+import { Help, Licences, NoMail, Results, Settings, mail } from './screens/Settings';
 import { Code, OneTicket, Play, Tickets } from './screens/Tickets';
 import { NO_SAVE, useApp, type Arg, type Route } from './store';
 import { C, CLOTH } from './theme';
 import { Btn, Rise, Screen, T } from './ui';
 
-const SCREENS: Record<Route, React.ComponentType> = { first: First, home: Home, setup: Setup, settings: Settings, help: Help, results: Results, call: Call, claim: Claim, who: Who, check: Check, paper: Paper, win: Win, tickets: Tickets, ticket: OneTicket, code: Code, play: Play };
+const SCREENS: Record<Route, React.ComponentType> = { first: First, home: Home, setup: Setup, settings: Settings, help: Help, licences: Licences, results: Results, call: Call, claim: Claim, who: Who, check: Check, paper: Paper, win: Win, tickets: Tickets, ticket: OneTicket, code: Code, play: Play };
 /** Where the Android back button goes. Results has no way back: the game is over. */
-const BACK: Partial<Record<Route, Route>> = { setup: 'home', settings: 'home', help: 'settings', call: 'home', claim: 'call', who: 'claim', check: 'who', paper: 'who', win: 'call', tickets: 'home', ticket: 'tickets', code: 'home', play: 'home' };
+const BACK: Partial<Record<Route, Route>> = { setup: 'home', settings: 'home', help: 'settings', licences: 'settings', call: 'home', claim: 'call', who: 'claim', check: 'who', paper: 'who', win: 'call', tickets: 'home', ticket: 'tickets', code: 'home', play: 'home' };
 function goBack(): boolean {
   const { route, arg, pending, go } = useApp.getState();
   if (pending || route === 'results') return true;
