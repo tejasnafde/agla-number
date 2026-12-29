@@ -7,17 +7,20 @@ import { StatusBar, setStatusBarStyle } from 'expo-status-bar';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, BackHandler, Easing, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { initAds } from './ads';
+import { checkConsentOnly, initAds } from './ads';
+import { ErrorBoundary } from './ErrorBoundary';
+import { track } from './events';
 import { t } from './i18n';
 import { initPurchases } from './purchases';
 import { Call } from './screens/Call';
 import { Check, Claim, Paper, Who, Win } from './screens/Claim';
 import { First, Home, Setup } from './screens/Home';
-import { Help, Licences, NoMail, Results, Settings, mail } from './screens/Settings';
+import { Help, Licences, Results, Settings } from './screens/Settings';
 import { Code, OneTicket, Play, Tickets } from './screens/Tickets';
 import { NO_SAVE, useApp, type Arg, type Route } from './store';
+import { initTelemetry } from './telemetry';
 import { C, CLOTH } from './theme';
-import { Btn, Rise, Screen, T } from './ui';
+import { Rise, T } from './ui';
 
 const SCREENS: Record<Route, React.ComponentType> = { first: First, home: Home, setup: Setup, settings: Settings, help: Help, licences: Licences, results: Results, call: Call, claim: Claim, who: Who, check: Check, paper: Paper, win: Win, tickets: Tickets, ticket: OneTicket, code: Code, play: Play };
 /** Where the Android back button goes. Results has no way back: the game is over. */
@@ -31,32 +34,33 @@ function goBack(): boolean {
   return true;
 }
 
-/** A render error keeps the saved game and offers a way back in. */
-class Catch extends React.Component<{ children: React.ReactNode }, { bad: boolean; noMail: boolean }> {
-  state = { bad: false, noMail: false };
-  static getDerivedStateFromError() { return { bad: true }; }
-  componentDidCatch() { useApp.setState({ hadError: true }); }
-  render() {
-    if (!this.state.bad) return this.props.children;
-    return (
-      <Screen bg={C.haldi}>
-        <View style={{ flex: 1, justifyContent: 'center' }}><T num size={36}>{t('broke')}</T><T size={18} style={{ marginTop: 8 }}>{t('brokeBody')}</T></View>
-        {this.state.noMail ? <NoMail /> : null}
-        <Btn label={t('openAgain')} onPress={() => { useApp.setState((s) => ({ route: 'home', arg: {}, pending: null, nonce: s.nonce + 1 })); this.setState({ bad: false }); }} />
-        <Btn kind="text" label={t('problem')} onPress={() => void mail('Problem').catch(() => this.setState({ noMail: true }))} />
-      </Screen>
-    );
-  }
+// Before anything draws, so an error on the first screen is recorded too.
+initTelemetry();
+track('app_open');
+{
+  const { route, game } = useApp.getState();
+  track('screen_view', { screen: route });
+  if (route === 'call' && game) track('game_resumed', { called: game.idx, from: 'app' });
 }
 
+/** The game has its own error boundary, and so have the tickets and the menus: the key below makes a new one for each. */
+const partOf = (r: Route) => (['call', 'claim', 'who', 'check', 'paper', 'win', 'results'].includes(r) ? 'game' : ['tickets', 'ticket', 'code', 'play'].includes(r) ? 'tickets' : 'menu');
+const openScreen = () => useApp.getState().route;
+// No flood here: the part that draws it may be the part that broke.
+const goHome = () => useApp.setState((s) => ({ route: 'home', arg: {}, pending: null, nonce: s.nonce + 1 }));
+
 export default function App() {
+  return <ErrorBoundary screen={openScreen} onHome={goHome}><Main /></ErrorBoundary>;
+}
+
+function Main() {
   const [loaded, fontError] = useFonts({ YatraOne_400Regular, AnekDevanagari_500Medium, AnekDevanagari_600SemiBold, AnekDevanagari_700Bold, AnekDevanagari_800ExtraBold });
   const route = useApp((s) => s.route), nonce = useApp((s) => s.nonce), ui = useApp((s) => s.s.ui), seen = useApp((s) => s.s.seen), noAds = useApp((s) => s.s.noAds);
   // The phone lies on a table between calls: it stays awake while the app is open.
   useKeepAwake();
   // Upright everywhere; only the room view on the calling screen unlocks sideways.
   useEffect(() => { void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {}); }, []);
-  useEffect(() => { if (seen && !noAds) void initAds(); }, [seen, noAds]);
+  useEffect(() => { if (seen) void (noAds ? checkConsentOnly() : initAds()); }, [seen, noAds]);
   useEffect(() => { if (seen) void initPurchases(); }, [seen]);
   useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', goBack); return () => sub.remove(); }, []);
   // Set again on every screen: a sheet or the phone's share menu can leave the wrong colour behind.
@@ -70,7 +74,7 @@ export default function App() {
       <StatusBar style={bar} />
       <View style={{ flex: 1, backgroundColor: CLOTH[route] }} onTouchStart={(e) => { touch.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}>
         {/* The language is part of the key: every word on the screen is drawn again when it changes. */}
-        <Catch><Now key={`${route}-${nonce}-${ui}`} /></Catch>
+        <ErrorBoundary key={partOf(route)} screen={openScreen} onHome={goHome}><Now key={`${route}-${nonce}-${ui}`} /></ErrorBoundary>
         <Flood touch={touch} />
         <Toast />
       </View>

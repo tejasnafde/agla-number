@@ -16,8 +16,10 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | iPhone | `ca-app-pub-8366452176995091~8615209659` | `ca-app-pub-8366452176995091/5968865013` | `ca-app-pub-8366452176995091/3718106192` |
 
 - The owner approved the real ids on 2026-12-29. Release builds use them (`app.json`, `src/ads.ts`); development builds use Google's test units.
-  For a phone, use `scripts/dock.sh apk`: it builds `tambola-<sha>-testads.apk` with test units (owner, 2026-12-29: test ads only on the M30s).
-  `scripts/dock.sh aab` also leaves a `-REALADS.apk`; do not install that one.
+  For a phone, use the `aglanumber-apk` artifact of the `build-android` workflow: test ad units and a test crash row (owner, 2026-12-29: test ads only on the M30s).
+- **Builds:** GitHub Actions, started by hand: `build-android` and `build-ios`, copied from Nautanki. Firebase project `teejayproject`, both apps named Agla Number; the config files are the
+  repository secrets `GOOGLE_SERVICES_JSON_B64` and `GOOGLE_SERVICE_INFO_PLIST_B64`. The `release` environment (main only, owner approves each run) exists and holds no signing keys yet.
+- `react-native-purchases` is pinned to 11.1.1: the 12.x line needs a pod that is not on CocoaPods (Nautanki, 2026-12-30).
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
   `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
 - Apple: app record `6853745244` (SKU `aglanumber-ios`, created 2026-12-29), bundle id record `VMV3TD588S`, version `e9eded43-66a8-4e20-b877-6c36435aee9c`.
@@ -65,7 +67,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 - Not done:
   - Google key for RevenueCat: the shared key is uploaded and saved (2026-12-29; INFRA.md, "One RevenueCat Play key for the ad apps"). RevenueCat reads the product catalog
     but says the package name was not found; Google can take up to 36 hours. Press "Check again" on the Play app page after that.
-  - Apple in-app purchase key: the owner is deciding. RevenueCat does not save the App Store app without it, so there is no public iPhone key and the offer is hidden on iPhone.
+  - App Store side of RevenueCat (2026-12-30): app `appb44c8c8dbc`, in-app purchase key `9AR2X9H4QH` (shared with Radix and Nautanki, "Valid credentials"), product `proddf5b0b39dc`,
+    attached to `no_ads` and to the `default` offering. The public iPhone key is in `app.json`, so the offer is on for iPhone.
   - The Play product: Play needs an uploaded bundle with billing first.
   - Privacy page: commit `d58e9b0` on branch `privacy/agla-number-remove-ads` of tejasnafde.github.io, local only. Publish it before the release.
   - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
@@ -78,10 +81,11 @@ Owner decides:
 - **Play content rating: the owner fills it in by hand.** Section 3 of the IARC terms restricts automated scripts in the rating tool (2026-12-29), so no agent
   or script does it. Simulated gambling question: a numbers game, no stakes. On that day Play already said the ESRB rating was "'teen' or higher".
 - Trademark search on IP India: nine searches (`docs/name-check.md`).
-- Apple purchase key for RevenueCat; age rating answers and countries on the App Store (`app-store-answers.md`).
+- Age rating answers and countries on the App Store (`app-store-answers.md`).
 
 Then:
-- Analytics, crash reports and error boundaries: copy the shared version from Nautanki, events in `docs/events.md`. No final build before that.
+- iPad check by hand: `docs/ipad-hand-check.md` (there is no iPhone to test on).
+- Join game (QR code and typed code) comes in the first update after this release, not in it (owner, 2026-12-30).
 - The repository is public (`tejasnafde/agla-number`): run gitleaks before every push; logs and artifacts are public too.
 - Store bundle with the remove-ads code, built by the shared GitHub Actions workflow (wait for it; no EAS, nothing on dock), signed on the Mac: sign, `greenlight playscan --aab`, upload as a draft internal release. `a4b9704.aab` is too old.
 - **iPhone comes out together with Android** (owner, 2026-12-29). Build with a copy of Nautanki's iPhone workflow; the signing files go only in a `release` environment, `main` only,

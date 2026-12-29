@@ -21,7 +21,9 @@ Check this again on the built app: open the archive's privacy report. If an SDK 
 | Crash Data | Google ads | Third-Party Advertising, Analytics | No |
 | Purchase History | RevenueCat, random id, no account | App Functionality | No |
 
-To add with the shared telemetry (check against its real code first): Product Interaction and Crash Data, purpose Analytics (and App Functionality for crashes).
+From our own analytics and crash reports (Firebase, `src/events.ts`, `firebase.json`): Product Interaction and Device ID (an app instance id, no advertising id), purpose Analytics;
+Coarse Location (country, from the IP address), purpose Analytics; Crash Data and Other Diagnostic Data, purpose App Functionality. Not linked to a name or account.
+The table's "Linked" answers stay as they are, since the ads rows already say Yes.
 Not collected: names, player names, ticket codes, contacts, photos, audio, precise location. Player names stay on the phone. A shared picture goes only where the user sends it.
 
 ## Age rating (proposal, the owner decides)
@@ -53,12 +55,9 @@ Made for Kids: No.
 - 50 ad network ids from [Google's list](https://developers.google.com/admob/ios/3p-skadnetworks), read 2026-12-29. They count installs from ads without the advertising identifier.
 - No permission texts: the app asks for no camera, microphone, photos, location or tracking.
 - iPhone only (`supportsTablet: false`). It still runs on an iPad in a small window, and Apple may review it there. Layout checked at 320x568 and 320x480 in the browser build.
-- `extra.revenuecat.ios` is empty until RevenueCat has the Apple purchase key. **Until then the iPhone app has no Remove ads row, and the listing text says it has: do not send the iPhone version for review in that state.**
+- The public RevenueCat key for iPhone is in `extra.revenuecat.ios`, so the Remove ads row shows when the store gives a price.
 
 ## Still open for iPhone
 
-1. Apple purchase key for RevenueCat: with the owner.
-2. A screenshot of the Remove ads row, for the purchase's own review.
-3. First TestFlight build on a real iPhone: sound with the silent switch on, a phone call during a game, Hindi text, sharing, ad consent, purchase and restore.
-4. Ticket codes with the M30s: long press on the version line in Settings on both phones, both must say `tickets OK 2fa90b77`. Then type a code from each phone on the other,
-   check a claim for a ticket made on the other phone, and open a shared picture on both.
+1. A screenshot of the Remove ads row, for the purchase's own review.
+2. The check on the iPad: `docs/ipad-hand-check.md`.

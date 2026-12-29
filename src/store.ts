@@ -4,9 +4,11 @@ import { WINS, afterGame, alreadyWon, calledIn, newGame, nextPlayer, validGame, 
 import { getJSON, setJSON } from './storage';
 import { showAd } from './ads';
 import { askForReview } from './review';
+import { track, type Screen, type VoiceId } from './events';
 import { hush } from './sound';
+import { VOICES } from './voices';
 
-export type Route = 'first' | 'home' | 'setup' | 'settings' | 'help' | 'licences' | 'results' | 'call' | 'claim' | 'who' | 'check' | 'paper' | 'win' | 'tickets' | 'ticket' | 'code' | 'play';
+export type Route = Screen; // the list is in events.ts
 export interface Arg { k?: WinKey; i?: number; code?: string; name?: string; n?: number | null; ask?: boolean; back?: boolean }
 
 export interface Settings {
@@ -47,10 +49,18 @@ export const useApp = create<State>((set, get) => ({
   route: !settings.seen ? 'first' : waiting ? 'call' : 'home', arg: { back: waiting }, nonce: 0, pending: null,
   s: settings, game, paused: settings.mode === 'auto', toast: '', hadError: false, price: null,
   go: (route, arg = {}) => { hush(); set({ pending: { route, arg }, toast: '' }); },
-  arrive: () => { const p = get().pending; if (p) set((s) => ({ ...p, pending: null, nonce: s.nonce + 1 })); },
-  save: (p) => { const s = { ...get().s, ...p }; set({ s }); setJSON('settings', s); },
+  arrive: () => { const p = get().pending; if (p && p.route !== get().route) track('screen_view', { screen: p.route }); if (p) set((s) => ({ ...p, pending: null, nonce: s.nonce + 1 })); },
+  save: (p) => { const old = get().s, s = { ...old, ...p }; set({ s }); setJSON('settings', s); trackChoices(old, s); },
   setGame: (g) => { const ok = setJSON('game', g); if (ok) set({ game: g }); return ok; },
 }));
+
+/** Choices can change on three screens, so they are reported from the one place that saves them. */
+function trackChoices(old: Settings, s: Settings): void {
+  if (s.mode !== old.mode || s.speed !== old.speed) track('auto_call_changed', { on: s.mode === 'auto', speed: s.speed });
+  if (s.voice !== old.voice) track('voice_chosen', { voice: s.voice as VoiceId });
+  if (s.ui !== old.ui) track('language_chosen', { what: 'menus', value: s.ui });
+  if (s.lang !== old.lang) track('language_chosen', { what: 'say', value: s.lang });
+}
 
 const st = useApp.getState;
 export const called = (): number[] => calledIn(st().game);
@@ -58,8 +68,18 @@ export const notify = (toast: string) => useApp.setState({ toast });
 export const setPaused = (paused: boolean) => useApp.setState({ paused });
 
 export const NO_SAVE = 'no-save'; // Toast shows it in the user's language
-export function begin(): void { if (!st().setGame(newGame())) return notify(NO_SAVE); setPaused(false); st().go('call'); }
-export function resume(): void { setPaused(st().s.mode === 'auto'); st().go('call', { back: true }); }
+export function begin(): void {
+  if (!st().setGame(newGame())) return notify(NO_SAVE);
+  const { s } = st(), n = s.players.length;
+  track('game_started', {
+    mode: s.mode, ...(s.mode === 'auto' ? { speed: s.speed } : {}), voice: (VOICES.find((v) => v.id === s.voice) ?? VOICES[0]).id as VoiceId,
+    say: s.lang, menus: s.ui, prizes: s.wins.length, tickets: n === 0 ? '0' : n <= 6 ? '1-6' : '7+',
+  });
+  setPaused(false); st().go('call');
+}
+/** A saved game makes room for a new one. */
+export function replaceGame(): void { track('game_abandoned', { called: st().game?.idx ?? 0, how: 'replaced' }); st().setGame(null); st().go('setup'); }
+export function resume(): void { track('game_resumed', { called: st().game?.idx ?? 0, from: 'home' }); setPaused(st().s.mode === 'auto'); st().go('call', { back: true }); }
 /** Takes the next number. It is saved before anybody sees or hears it; if it cannot be saved it stays in the bag. */
 export function draw(): number | null {
   const g = st().game;
@@ -76,14 +96,15 @@ export function award(w: Win, ask = false): boolean {
   return true;
 }
 export function setWon(won: Win[]): void { const g = st().game; if (g) st().setGame({ ...g, won }); }
-export function finish(): void { const g = st().game; if (g) { st().setGame({ ...g, over: true }); st().go('results'); } }
+export function finish(): void { const g = st().game; if (g) { if (g.idx < REAL_GAME) track('game_abandoned', { called: g.idx, how: 'ended' }); else track('game_finished', { called: g.idx, wins: g.won.length, mode: st().s.mode }); st().setGame({ ...g, over: true }); st().go('results'); } }
 /** Leaving the results: the one place an ad or the review prompt may appear, never both, and never after a game that hardly began. */
+const REAL_GAME = 20; // numbers called
 let closing = false; // a second tap while the ad opens must not count twice
 export function done(): void {
   if (closing) return;
   closing = true;
   const g = st().game, home = () => { closing = false; st().setGame(null); st().go('home'); };
-  if (!g || g.idx < 20) return home();
+  if (!g || g.idx < REAL_GAME) return home();
   const finished = st().s.finished + 1;
   st().save({ finished });
   if (afterGame(finished, st().hadError) === 'review') { home(); setTimeout(() => void askForReview(), 900); return; }
@@ -94,4 +115,5 @@ export function addPlayer(name: string): void {
   // `made` only goes up, so removing a player never hands out the same ticket twice.
   const { player, sheet } = nextPlayer(name, s.sheet, s.made, g && !g.over ? g.idx : 0);
   st().save({ players: [...s.players, player], sheet, made: s.made + 1 });
+  track('ticket_made', { count: s.players.length + 1 });
 }

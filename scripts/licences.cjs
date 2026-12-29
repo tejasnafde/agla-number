@@ -1,5 +1,5 @@
 // Prints JSON of the licence text of every npm package that is in the Android bundle (read from its source map), plus the fonts.
-// Runs on dock after a build, from the checkout: node scripts/licences.cjs > src/licences.json
+// The Android workflow runs it after the build; copy licences.json from its package-lock artifact to src/licences.json.
 const fs = require('fs'), path = require('path');
 const map = 'android/app/build/generated/sourcemaps/react/release/index.android.bundle.map';
 const dirs = new Set();

@@ -5,6 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { BRAND } from '../brand';
 import { Flower } from '../draw';
+import { track } from '../events';
 import { t, winName } from '../i18n';
 import { WINS, checkClaim, makeSheet, ticketFor, tidyCode } from '../logic';
 import { buzz, sfx } from '../sound';
@@ -13,13 +14,14 @@ import { C } from '../theme';
 import { Btn, Field, Head, Rise, Screen, Scroll, Sheet, T, Tap, Ticket } from '../ui';
 
 /** Shows the exact picture first, then opens the phone's share sheet with it. */
-export function PictureSheet({ onClose, title, children }: { onClose: () => void; title: string; children: React.ReactNode }) {
+export function PictureSheet({ onClose, title, ticket, children }: { onClose: () => void; title: string; ticket?: boolean; children: React.ReactNode }) {
   const ref = useRef<ComponentRef<typeof View>>(null), busy = useRef(false);
   const send = async () => {
     if (busy.current) return;
     busy.current = true;
     try {
       const uri = await captureRef(ref, { format: 'png', quality: 1, result: 'tmpfile' });
+      if (ticket) track('ticket_share_opened');
       await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: title });
     } catch { onClose(); notify(t('noShare')); }
     busy.current = false;
@@ -77,14 +79,14 @@ export function OneTicket() {
           <Btn kind="text" label={t('remove')} onPress={() => { const marks = { ...s.marks }; delete marks[p.code]; save({ players: s.players.filter((_, j) => j !== i), marks }); go('tickets'); }} />
         </Rise>
       </Scroll>
-      {share ? <PictureSheet title={p.name} onClose={() => setShare(false)}>{ticket}<T size={14} color={C.ivory} style={{ marginTop: 10 }}>{t('pictureNote', { app: BRAND.name })}</T></PictureSheet> : null}
+      {share ? <PictureSheet ticket title={p.name} onClose={() => setShare(false)}>{ticket}<T size={14} color={C.ivory} style={{ marginTop: 10 }}>{t('pictureNote', { app: BRAND.name })}</T></PictureSheet> : null}
     </Screen>
   );
 }
 
 export function Code() {
   const go = useApp((x) => x.go), [v, setV] = useState(''), [bad, setBad] = useState(false);
-  const open = () => { const code = tidyCode(v); if (code) go('play', { code }); else { setBad(true); buzz('error'); } };
+  const open = () => { const code = tidyCode(v); track('ticket_code_opened', { ok: !!code }); if (code) go('play', { code }); else { setBad(true); buzz('error'); } };
   return (
     <Screen bg={C.pista}>
       <Head title={t('codeTitle')} onBack={() => go('home')} />

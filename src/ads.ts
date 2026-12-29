@@ -3,10 +3,11 @@
 // Nothing is requested before Google's consent form allows it.
 import { Platform } from 'react-native';
 import { create } from 'zustand';
-import { TEST_ADS } from './testAds';
+import { track } from './events';
+import { TEST_TOOLS, setTelemetryConsent } from './telemetry';
 
-// Development and test phone builds use Google's public test units; only store bundles use the real ones. Never tap a real ad.
-const ios = Platform.OS === 'ios', test = __DEV__ || TEST_ADS;
+// Development builds, and test builds made with APP_TEST_TOOLS=1, use Google's public test units; only store bundles use the real ones. Never tap a real ad.
+const ios = Platform.OS === 'ios', test = __DEV__ || TEST_TOOLS;
 export const BANNER = test
   ? (ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111')
   : (ios ? 'ca-app-pub-8366452176995091/5968865013' : 'ca-app-pub-8366452176995091/6352008391');
@@ -19,19 +20,38 @@ export const useAds = create<{ mod: Mod | null; ready: boolean; choices: boolean
 let ad: ReturnType<Mod['InterstitialAd']['createForAdRequest']> | null = null;
 let loaded = false, started = false, initialized = false;
 let onClose: (() => void) | null = null;
+/** What the current ad is doing, so a failure is reported once and says when it happened. */
+let step: 'load' | 'show' | 'failed' = 'load';
 
 const finish = () => { const f = onClose; onClose = null; f?.(); };
+function fail(): void {
+  if (step !== 'failed') track('ad_failed', { placement: 'after_game', at: step });
+  step = 'failed';
+  loaded = false;
+  finish();
+}
 function preload(mod: Mod): void {
   loaded = false;
+  step = 'load';
   ad = mod.InterstitialAd.createForAdRequest(FULL, { requestNonPersonalizedAdsOnly: true });
   ad.addAdEventListener(mod.AdEventType.LOADED, () => { loaded = true; });
-  ad.addAdEventListener(mod.AdEventType.CLOSED, () => { finish(); preload(mod); });
-  ad.addAdEventListener(mod.AdEventType.ERROR, () => { loaded = false; finish(); });
+  ad.addAdEventListener(mod.AdEventType.OPENED, () => track('ad_shown', { placement: 'after_game' }));
+  ad.addAdEventListener(mod.AdEventType.CLOSED, () => { track('ad_closed', { placement: 'after_game' }); finish(); preload(mod); });
+  ad.addAdEventListener(mod.AdEventType.ERROR, fail);
   ad.load();
+}
+/** Tells telemetry whether it may run: always where no form applies, else only if the player allowed storage on the device. */
+async function reportConsent(mod: Mod, status: string): Promise<void> {
+  if (status === mod.AdsConsentStatus.NOT_REQUIRED) return setTelemetryConsent(true);
+  // Unknown (for example offline on the first start): leave telemetry as it was.
+  if (status !== mod.AdsConsentStatus.OBTAINED) return;
+  const choices = await mod.AdsConsent.getUserChoices().catch(() => null);
+  if (choices) setTelemetryConsent(choices.storeAndAccessInformationOnDevice === true);
 }
 async function applyConsent(mod: Mod): Promise<void> {
   const info = await mod.AdsConsent.getConsentInfo();
   useAds.setState({ choices: info.privacyOptionsRequirementStatus === 'REQUIRED' });
+  await reportConsent(mod, info.status);
   if (!info.canRequestAds) return useAds.setState({ ready: false });
   if (!initialized) {
     initialized = true;
@@ -56,6 +76,16 @@ export async function initAds(): Promise<void> {
     useAds.setState({ ready: false });
   }
 }
+/** With "Remove ads" bought no ad code starts and no form is shown, but telemetry still needs the consent answer. */
+export async function checkConsentOnly(): Promise<void> {
+  if (started) return;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('react-native-google-mobile-ads') as Mod;
+    const info = await mod.AdsConsent.requestInfoUpdate();
+    await reportConsent(mod, info.status);
+  } catch { /* offline: telemetry stays as it was */ }
+}
 export async function changeAdChoices(): Promise<void> {
   const { mod } = useAds.getState();
   if (!mod) return;
@@ -66,6 +96,7 @@ export function showAd(done: () => void): boolean {
   if (!ad || !loaded || !useAds.getState().ready) return false;
   onClose = done;
   loaded = false;
-  ad.show().catch(finish);
+  step = 'show';
+  ad.show().catch(fail);
   return true;
 }

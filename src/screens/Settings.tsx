@@ -1,6 +1,5 @@
 // Settings with feedback, problem reports and rating; how to play; and the results of a game.
 import * as Clipboard from 'expo-clipboard';
-import * as Device from 'expo-device';
 import React, { useEffect, useState } from 'react';
 import { Linking, Platform, View } from 'react-native';
 import { changeAdChoices, useAds } from '../ads';
@@ -10,18 +9,15 @@ import { t, winHow, winName } from '../i18n';
 import licences from '../licences.json';
 import { TICKET_SUM, WINS, showOffer, ticketSum, type Bought } from '../logic';
 import { buyNoAds, initPurchases, restoreNoAds } from '../purchases';
+import { openMail } from '../report';
 import { done, notify, useApp } from '../store';
+import { TEST_TOOLS, testCrash } from '../telemetry';
 import { C } from '../theme';
 import { Btn, Head, Rise, Row, Screen, Scroll, T } from '../ui';
 import { Hear, PatCard, Pairs } from './Home';
 import { CallerPick, SayPick, UiPick } from './Picks';
 import { PictureSheet } from './Tickets';
 
-/** Opens the user's own mail app with a draft. Everything sent is visible there first. */
-export function mail(kind: 'Feedback' | 'Problem'): Promise<unknown> {
-  const body = kind === 'Problem' ? `${t('problemHint')}\n\n\n---\n${BRAND.name} ${BRAND.version}\n${Platform.OS} ${Platform.Version}\n${Device.modelName ?? ''}` : '';
-  return Linking.openURL(`mailto:${BRAND.email}?subject=${encodeURIComponent(`[${BRAND.name}] ${kind}`)}&body=${encodeURIComponent(body)}`);
-}
 export function NoMail() {
   const [copied, setCopied] = useState(false);
   return <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 12 }}><T selectable size={15} style={{ flex: 1 }}>{t('noMail', { email: BRAND.email })}</T><Btn small kind="line" label={t(copied ? 'copied' : 'copy')} onPress={() => { void Clipboard.setStringAsync(BRAND.email).then(() => setCopied(true)); }} /></View>;
@@ -40,7 +36,7 @@ function AdRows() {
   useEffect(() => { void initPurchases(); }, []); // asks again if the store was out of reach when the app opened
   if (noAds) return <T w={6} style={{ paddingVertical: 16, borderTopWidth: 1.5, borderTopColor: '#2A0A2022' }}>{t('adsGone')}</T>;
   if (!showOffer(price, noAds)) return null;
-  return <><Row label={t('removeAds')} sub={t('removeAdsSub', { price })} onPress={() => shop(buyNoAds, 'buyFailed')} /><Row label={t('restore')} sub={t('restoreSub')} onPress={() => shop(restoreNoAds, 'noPurchase')} /></>;
+  return <><Row label={t('removeAds')} sub={t('removeAdsSub', { price })} onPress={() => shop(() => buyNoAds('settings'), 'buyFailed')} /><Row label={t('restore')} sub={t('restoreSub')} onPress={() => shop(restoreNoAds, 'noPurchase')} /></>;
 }
 export function Settings() {
   const s = useApp((x) => x.s), save = useApp((x) => x.save), go = useApp((x) => x.go), choices = useAds((x) => x.choices), [noMail, setNoMail] = useState(false);
@@ -55,8 +51,8 @@ export function Settings() {
         <Hear /><View style={{ height: 14 }} />
         <Row label={t('how')} onPress={() => go('help')} />
         <AdRows />
-        <Row label={t('feedback')} onPress={() => void mail('Feedback').catch(() => setNoMail(true))} />
-        <Row label={t('problem')} onPress={() => void mail('Problem').catch(() => setNoMail(true))} />
+        <Row label={t('feedback')} onPress={() => void openMail('Feedback').then((ok) => setNoMail(!ok))} />
+        <Row label={t('problem')} onPress={() => void openMail('Problem').then((ok) => setNoMail(!ok))} />
         {noMail ? <NoMail /> : null}
         {store ? <Row label={t('rate')} onPress={() => open(store)} /> : null}
         {choices && !s.noAds ? <Row label={t('adChoices')} onPress={() => void changeAdChoices()} /> : null}
@@ -64,6 +60,7 @@ export function Settings() {
         <Row label={t('licences')} onPress={() => go('licences')} />
         <T size={15} style={{ paddingVertical: 12, borderTopWidth: 1.5, borderTopColor: '#2A0A2022' }}>{t('fun')}</T>
         <Version />
+        {TEST_TOOLS ? <Row label="Test crash" sub="Only in test builds. Closes the app." onPress={testCrash} /> : null}
       </Scroll>
     </Screen>
   );
@@ -100,7 +97,7 @@ export function Results() {
         <Rise i={1}><T num size={21} style={{ marginBottom: 10 }}>{t('cameOut', { n: g.idx })}</T></Rise>
         {g.won.length ? rows(C.ink).map((r, i) => <Rise key={i} i={i + 2}>{r}</Rise>) : <T size={18}>{t('bagWins')}</T>}
       </Scroll>
-      {showOffer(price, noAds) ? <Btn kind="text" label={t('removeAdsFor', { price })} onPress={() => shop(buyNoAds, 'buyFailed')} /> : null}
+      {showOffer(price, noAds) ? <Btn kind="text" label={t('removeAdsFor', { price })} onPress={() => shop(() => buyNoAds('results'), 'buyFailed')} /> : null}
       <View style={{ flexDirection: 'row', gap: 10 }}><Btn style={{ flex: 1 }} kind="line" label={t('share')} onPress={() => setShare(true)} /><Btn style={{ flex: 1 }} label={t('done')} onPress={done} /></View>
       {share ? <PictureSheet title={t('tambolaNight')} onClose={() => setShare(false)}>{g.won.length ? rows(C.ivory) : <T color={C.ivory}>{t('bagWins')}</T>}<T size={14} color={C.ivory} style={{ marginTop: 8 }}>{t('cameOut', { n: g.idx })}</T></PictureSheet> : null}
     </Screen>

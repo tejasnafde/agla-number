@@ -1,6 +1,7 @@
 # Events worth having
 
-A list for the shared telemetry code (Firebase Analytics, copied from Nautanki when it is ready). Nothing here is built yet.
+Sent through Firebase Analytics by the shared code copied from Nautanki. The list that counts is `src/events.ts`; this page says why each event exists.
+In the EEA, UK and Switzerland nothing is sent before the consent form is answered.
 Never sent: player names, ticket codes, anything typed, a user id, an advertising id. Values are fixed words, true or false, or numbers.
 
 | Event | When | Values |
@@ -18,15 +19,16 @@ Never sent: player names, ticket codes, anything typed, a user id, an advertisin
 | `ticket_share_opened` | The phone's share menu opens for a ticket (the phone does not say if it was sent) | none |
 | `ticket_code_opened` | A typed code is checked | `ok` true or false, never the code |
 | `claim_checked` | The app or the host has decided | `prize`, `ticket` app or paper, `result` right, wrong or late |
-| `ad_shown` | The full-screen ad opens | none |
-| `remove_ads_tapped` | The offer is pressed | `from` settings or results |
-| `remove_ads_result` | The store answers | `result` owned, cancelled, pending or failed |
-| `restore_result` | A restore ends | `result` owned, none or failed |
-| `feedback_opened` | The mail draft opens | `kind` feedback or problem |
-| `error_shown` | An error boundary or "could not save" is on screen | `where` the screen |
+| `app_open`, `screen_view` | The app opens; a screen opens | `screen` |
+| `ad_shown`, `ad_closed`, `ad_failed` | The full-screen ad | `placement`; `at` load or show for a failure |
+| `noads_started` | The offer is pressed | `from` settings or results |
+| `noads_bought`, `noads_pending`, `noads_cancelled`, `noads_failed` | The store answers | `step`, `reason` for a failure |
+| `noads_restored` | A restore finds the purchase | none |
+| `feedback_opened`, `problem_report_opened` | The mail draft opens | none |
+| `review_prompt_asked` | The app asks the store for its rating prompt | none |
+| `error_shown` | An error boundary is on screen | `screen` |
 
 - "Numbers called" is the `called` value on the game events. One event per number would be up to 90 a game and say nothing more.
-- 20 numbers is the limit the app already uses for a real game (`done()` in `src/store.ts`).
+- 20 numbers is the limit the app already uses for a real game (`REAL_GAME` in `src/store.ts`).
 - A game that is left and never opened again sends nothing by itself: count `game_started` without a later `game_finished` or `game_abandoned`.
 - `late` is a right claim on an earlier number. Whether the host allowed it is not sent.
-- When this goes in, change the privacy page (it says the app has no analytics and no crash reporting) and the data safety answers.

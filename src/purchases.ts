@@ -3,6 +3,7 @@
 // the offer stays hidden (showOffer in logic.ts).
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
+import { track } from './events';
 import { ownsNoAds, whyNotBought, type Bought } from './logic';
 import { useApp } from './store';
 
@@ -38,18 +39,33 @@ export async function initPurchases(): Promise<void> {
     useApp.setState({ price: pkg?.product.priceString ?? null });
   } catch { /* offline or no store: no offer, and what the phone already knows about the purchase stays */ } finally { busy = false; }
 }
-export async function buyNoAds(): Promise<Bought> {
+export async function buyNoAds(from: 'settings' | 'results'): Promise<Bought> {
   if (!rc || !pkg) return 'failed';
   if (busy) return 'cancelled'; // a second tap while the store's sheet opens
   busy = true;
+  track('noads_started', { from });
   try {
-    return apply((await rc.purchasePackage(pkg)).customerInfo) === 'owned' ? 'owned' : 'pending';
+    const owned = apply((await rc.purchasePackage(pkg)).customerInfo) === 'owned';
+    track(owned ? 'noads_bought' : 'noads_pending');
+    return owned ? 'owned' : 'pending';
   } catch (e) {
     const why = whyNotBought(e as { code?: string; userCancelled?: boolean | null });
-    return why === 'owned' ? await restoreNoAds() : why;
+    if (why === 'owned') return await restoreNoAds();
+    if (why === 'cancelled') track('noads_cancelled');
+    else if (why === 'pending') track('noads_pending');
+    else track('noads_failed', { step: 'buy', reason: 'error' });
+    return why;
   } finally { busy = false; }
 }
 export async function restoreNoAds(): Promise<Bought> {
   if (!rc) return 'failed';
-  try { return apply(await rc.restorePurchases()); } catch { return 'failed'; }
+  try {
+    const got = apply(await rc.restorePurchases());
+    if (got === 'owned') track('noads_restored');
+    else track('noads_failed', { step: 'restore', reason: 'not_owned' });
+    return got;
+  } catch {
+    track('noads_failed', { step: 'restore', reason: 'error' });
+    return 'failed';
+  }
 }

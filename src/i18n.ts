@@ -21,7 +21,7 @@ const EN = {
   settings: 'Settings', how: 'How to play', adChoices: 'Ad privacy choices', privacy: 'Privacy policy', licences: 'Licences', feedback: 'Send feedback', problem: 'Report a problem', rate: 'Rate the app', noMail: 'No mail app opened. Write to {email}', copy: 'Copy', copied: 'Copied', fun: 'The screen stays on while the app is open. This is a game for fun, with no betting and no cash prizes.', problemHint: 'What went wrong?', back: 'Back',
   help1: 'Everyone has a ticket with 15 numbers. The bag holds 1 to 90. When a number comes out, mark it if you have it.', help2: 'Finish one of these patterns and shout before the next number.', help3: "Late claims are your family's call. The app shows which number finished the pattern, and the host decides.",
   noSave: 'The phone could not save. Free some space, then tap again.', wonAlready: 'This ticket already has this prize', tooFew: 'Only {n} numbers are out. This needs {m}.',
-  broke: 'Something went wrong', brokeBody: 'Your game is saved. Open it again to carry on from the same number.', openAgain: 'Open again',
+  broke: 'Something went wrong', brokeBody: 'Your game is saved. You can carry on from the same number.', tryAgain: 'Try again', goHome: 'Go to the first screen',
 };
 export type Key = keyof typeof EN;
 const HI: Record<Key, string> = {
@@ -43,7 +43,7 @@ const HI: Record<Key, string> = {
   settings: 'सेटिंग', how: 'कैसे खेलें', adChoices: 'विज्ञापन की प्राइवेसी', privacy: 'प्राइवेसी पॉलिसी', licences: 'लाइसेंस', feedback: 'अपनी राय भेजें', problem: 'समस्या बताएँ', rate: 'ऐप को रेट करें', noMail: 'मेल ऐप नहीं खुला। इस पते पर लिखें: {email}', copy: 'कॉपी करें', copied: 'कॉपी हो गया', fun: 'ऐप खुला रहने पर स्क्रीन चालू रहती है। यह खेल सिर्फ़ मज़े के लिए है। इसमें पैसे नहीं लगाए जाते और नकद इनाम नहीं मिलता।', problemHint: 'क्या गड़बड़ हुई?', back: 'वापस',
   help1: 'हर किसी के टिकट पर 15 नंबर होते हैं। थैली में 1 से 90 तक के नंबर हैं। जो नंबर आए और आपके पास हो, उस पर निशान लगाएँ।', help2: 'इनमें से कोई एक पूरा करें और अगला नंबर आने से पहले आवाज़ लगाएँ।', help3: 'देर से किया क्लेम मानना है या नहीं, यह आपका परिवार तय करे। ऐप बताता है कि वह किस नंबर पर पूरा हुआ।',
   noSave: 'फ़ोन सेव नहीं कर पाया। थोड़ी जगह ख़ाली करके फिर दबाएँ।', wonAlready: 'इस टिकट को यह जीत मिल चुकी है', tooFew: 'अभी {n} नंबर ही आए हैं। इसके लिए {m} चाहिए।',
-  broke: 'कुछ गड़बड़ हो गई', brokeBody: 'आपका खेल सेव है। फिर से खोलें और उसी नंबर से आगे खेलें।', openAgain: 'फिर से खोलें',
+  broke: 'कुछ गड़बड़ हो गई', brokeBody: 'आपका खेल सेव है। उसी नंबर से आगे खेल सकते हैं।', tryAgain: 'फिर से कोशिश करें', goHome: 'पहली स्क्रीन पर जाएँ',
 };
 const WIN: Record<'en' | 'hi', Record<WinKey, [string, string]>> = {
   en: { early: ['Early five', 'Any five numbers'], corners: ['Four corners', 'First and last, top and bottom rows'], top: ['Top line', 'All five on the top row'], middle: ['Middle line', 'All five on the middle row'], bottom: ['Bottom line', 'All five on the bottom row'], full: ['Full house', 'All fifteen numbers'] },

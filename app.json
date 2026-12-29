@@ -29,7 +29,7 @@
       "config": { "usesNonExemptEncryption": false },
       "infoPlist": { "CFBundleDevelopmentRegion": "en", "CFBundleLocalizations": ["en", "hi"] }
     },
-    "extra": { "revenuecat": { "android": "goog_vutObnjkeKxIVFGgpYHIawQaRKo", "ios": "" } },
+    "extra": { "revenuecat": { "android": "goog_vutObnjkeKxIVFGgpYHIawQaRKo", "ios": "appl_qIQACDofwnHsFKYRpjLBscFOTQl" } },
     "plugins": [
       "expo-font",
       "expo-sqlite",

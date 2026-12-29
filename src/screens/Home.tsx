@@ -6,7 +6,7 @@ import { BRAND } from '../brand';
 import { Icon, Pattern, RANI_BAG, Toran } from '../draw';
 import { t, winHow, winName } from '../i18n';
 import { WINS, type WinKey } from '../logic';
-import { begin, notify, resume, useApp } from '../store';
+import { begin, notify, replaceGame, resume, useApp } from '../store';
 import { C } from '../theme';
 import { Btn, Head, Label, Rise, Row, Screen, Scroll, Seg, Sheet, T, Tap, useSmall } from '../ui';
 import { Bag } from './Bag';
@@ -32,7 +32,7 @@ export function First() {
 }
 
 export function Home() {
-  const { width, height } = useWindowDimensions(), small = useSmall(), game = useApp((x) => x.game), go = useApp((x) => x.go), setGame = useApp((x) => x.setGame);
+  const { width, height } = useWindowDimensions(), small = useSmall(), game = useApp((x) => x.game), go = useApp((x) => x.go);
   const [ask, setAsk] = useState(false), waiting = game && game.idx > 0 && !game.over;
   return (
     <Screen bg={C.haldi} banner style={{ alignItems: 'center' }}>
@@ -54,7 +54,7 @@ export function Home() {
       {ask && game ? (
         <Sheet title={t('againQ')} onClose={() => setAsk(false)}>
           <T style={{ marginBottom: 16 }}>{t('againBody', { n: game.idx })}</T>
-          <Btn label={t('newGame')} onPress={() => { setAsk(false); setGame(null); go('setup'); }} /><Btn kind="text" label={t('keepSaved')} onPress={() => setAsk(false)} />
+          <Btn label={t('newGame')} onPress={() => { setAsk(false); replaceGame(); }} /><Btn kind="text" label={t('keepSaved')} onPress={() => setAsk(false)} />
         </Sheet>
       ) : null}
     </Screen>

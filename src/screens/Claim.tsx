@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Haar, Icon } from '../draw';
+import { track } from '../events';
 import { t, winHow, winName, type Key } from '../i18n';
 import { NEED, WINS, checkClaim, finishedBy, fixedClip, ticketFor, type WinKey } from '../logic';
 import { buzz, sfx, speak, type Sfx } from '../sound';
@@ -58,8 +59,11 @@ export function Check() {
     if (shown >= total) return;
     const id = setTimeout(() => {
       if (shown < list.length) sfx(out.has(list[shown]) ? (`hit${Math.min(4, Math.floor((shown * 5) / Math.max(5, list.length)))}` as Sfx) : 'miss');
-      else if (v?.ok) buzz('success');
-      else { buzz('error'); Animated.timing(nope, { toValue: 1, duration: 380, easing: Easing.linear, useNativeDriver: true }).start(); }
+      else {
+        track('claim_checked', { prize: k, ticket: 'app', result: !v?.ok ? 'wrong' : v.ago ? 'late' : 'right' });
+        if (v?.ok) buzz('success');
+        else { buzz('error'); Animated.timing(nope, { toValue: 1, duration: 380, easing: Easing.linear, useNativeDriver: true }).start(); }
+      }
       setShown(shown + 1);
     }, shown === 0 ? 350 : shown === list.length ? 260 : Math.min(230, 1500 / Math.max(1, list.length)));
     return () => clearTimeout(id);
@@ -122,8 +126,8 @@ export function Paper() {
         ))}
       </View>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 'auto' }}>
-        <Btn style={{ flex: 1 }} kind="line" color={C.ivory} label={t('notYet')} onPress={toCall} />
-        <Btn style={{ flex: 1 }} kind="pale" label={t('theyHave')} onPress={() => (bad.length ? notify(t('stillIn')) : c.length < NEED[k] ? notify(t('tooFew', { n: c.length, m: NEED[k] })) : void award({ k, name: '', n: last }, true))} />
+        <Btn style={{ flex: 1 }} kind="line" color={C.ivory} label={t('notYet')} onPress={() => { track('claim_checked', { prize: k, ticket: 'paper', result: 'wrong' }); toCall(); }} />
+        <Btn style={{ flex: 1 }} kind="pale" label={t('theyHave')} onPress={() => (bad.length ? notify(t('stillIn')) : c.length < NEED[k] ? notify(t('tooFew', { n: c.length, m: NEED[k] })) : (track('claim_checked', { prize: k, ticket: 'paper', result: last !== null && last !== c.at(-1) ? 'late' : 'right' }), void award({ k, name: '', n: last }, true)))} />
       </View>
     </Screen>
   );

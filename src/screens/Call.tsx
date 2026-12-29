@@ -13,6 +13,7 @@ import { called, draw, finish, notify, setPaused, setWon, useApp } from '../stor
 import { C } from '../theme';
 import { Btn, Label, OUT, Row, Seg, Sheet, T, Tap, useSmall } from '../ui';
 import { Bag } from './Bag';
+import { track } from '../events';
 import { CallerPick, SayPick, SpeedPick } from './Picks';
 
 const bez = Easing.bezier(0.25, 0.8, 0.35, 1);
@@ -194,7 +195,7 @@ export function Call() {
         <Label>{t('whoDraws')}</Label><Seg value={s.mode} onChange={(mode) => { useApp.getState().save({ mode }); if (mode === 'tap') setPaused(false); }} options={[{ v: 'tap', label: t('iTap') }, { v: 'auto', label: t('auto') }]} />
         {s.mode === 'auto' ? <SpeedPick /> : null}
         <SayPick /><CallerPick />
-        <Row label={t('room')} sub={t('roomSub')} onPress={() => { setSheet(''); setBoard(false); setRoom(true); }} right={<Icon name="turn" color={C.ink} />} />
+        <Row label={t('room')} sub={t('roomSub')} onPress={() => { setSheet(''); setBoard(false); setRoom(true); track('room_view_opened', { called: idx }); }} right={<Icon name="turn" color={C.ink} />} />
         <Row label={t('winners')} sub={game.won.length ? t('claimed', { n: game.won.length }) : t('none')} onPress={() => setSheet('winners')} />
         <Row label={t('leave')} sub={t('leaveSub')} onPress={() => { setSheet(''); go('home'); }} />
         <Row label={t('end')} onPress={() => setSheet('end')} />
@@ -226,7 +227,7 @@ export function Call() {
       <View style={{ height: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10 }}>
         <Tap label={t('menu')} onPress={() => { settle(); if (s.mode === 'auto' && idx) setPaused(true); setSheet('menu'); }} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name="menu" size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t('menu')}</T></Tap>
         <T w={6} size={16} color={C.ivory} numberOfLines={1}><T num size={24} color={C.ivory}>{seen}</T> {t('ofCalled')}</T>
-        <Tap label={t(board ? 'number' : 'board')} onPress={() => setBoard(!board)} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name={board ? 'coin' : 'board'} size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t(board ? 'number' : 'board')}</T></Tap>
+        <Tap label={t(board ? 'number' : 'board')} onPress={() => { if (!board) track('board_opened', { called: idx }); setBoard(!board); }} style={{ height: 50, flexDirection: 'row', gap: 7, alignItems: 'center', paddingHorizontal: 10 }}><Icon name={board ? 'coin' : 'board'} size={24} color={C.ivory} /><T w={6} color={C.ivory}>{t(board ? 'number' : 'board')}</T></Tap>
       </View>
       {showBoard ? <View style={{ height: 6 }} /> : (
         <View pointerEvents="none" style={{ height: garH, zIndex: 1 }}>
