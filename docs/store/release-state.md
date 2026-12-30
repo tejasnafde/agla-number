@@ -20,7 +20,9 @@ Updated 2026-12-30. Read this first when you pick the release up again.
 - The owner approved the real ids on 2026-12-29. Release builds use them (`app.json`, `src/ads.ts`); development builds use Google's test units.
   For a phone, use the `aglanumber-apk` artifact of the `build-android` workflow: test ad units and a test crash row (owner, 2026-12-29: test ads only on the M30s).
 - **Builds:** GitHub Actions, started by hand: `build-android` and `build-ios`, copied from Nautanki. Firebase project `teejayproject`, both apps named Agla Number; the config files are the
-  repository secrets `GOOGLE_SERVICES_JSON_B64` and `GOOGLE_SERVICE_INFO_PLIST_B64`. The `release` environment (main only, owner approves each run) exists and holds no signing keys yet.
+  repository secrets `GOOGLE_SERVICES_JSON_B64` and `GOOGLE_SERVICE_INFO_PLIST_B64`. The `release` environment (main only, the owner approves each run, admins cannot skip it) holds the
+  six signing secrets (2026-12-30), copied from Nautanki's setup. App Store profile "Agla Number App Store" `6C9RD3XJXC`, valid to 2027-10-04, certificate `R3KKBS2H3G`.
+  Signed iPhone run: `gh workflow run build-ios.yml -f upload=true`, then the owner approves it. The build shows REAL ads: never tap one.
 - `react-native-purchases` is pinned to 11.1.1: the 12.x line needs a pod that is not on CocoaPods (Nautanki, 2026-12-30).
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
   `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
@@ -44,6 +46,16 @@ Updated 2026-12-30. Read this first when you pick the release up again.
   (`shots-ios/`, from the browser build of the same code: no iPhone has run the app). The support link is the privacy page; it shows a contact address.
 - Privacy policy `https://tn07.dev/privacy#agla-number` is live. Settings > Licences: run `scripts/licences.cjs` on dock again when a package is added.
 - Pictures: `scripts/gen-icon.mjs` and `scripts/gen-shots.mjs` (original art; Yatra One and Anek Latin, SIL Open Font License).
+
+## Phone check of the test build (Galaxy M30s, 2026-12-30)
+
+`2e7b5ae`, test-ads APK of run 52603904086, installed over the build of 29 December; settings and tickets were kept.
+Passed: a full game (90 numbers, each once) by itself and by tap; pause, also when the app is left; say again; all four voices play; board; room view; a force-stop at 41 numbers
+and back; claims from the app (right, wrong, late, the same prize twice) and from a paper ticket (right, wrong); results; ticket codes (right, wrong), marking, the share picture;
+ticket sum `2fa90b77`; Hindi menus; feedback, problem report, privacy page, Licences; the price from Play (INR 99); banner and full-screen test ads; the rating prompt in place of
+the ad after game 3; analytics uploads; the test crash and its upload.
+A purchase stops with "item could not be found" in a sideloaded build: test it from the internal track. Not tested: no network, the consent form (it shows only in Europe), how the voices sound.
+There is no list of past games in the app: the board and the results are the only history.
 
 ## Remove ads (owner, 2026-12-29: in the first release)
 
