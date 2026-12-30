@@ -1,6 +1,6 @@
 # Release state: Agla Number 1.0.0 (versionCode 1)
 
-Updated 2026-12-29. Read this first when you pick the release up again.
+Updated 2026-12-30. Read this first when you pick the release up again.
 
 ## Facts
 
@@ -15,6 +15,8 @@ Updated 2026-12-29. Read this first when you pick the release up again.
 | Android | `ca-app-pub-8366452176995091~2736197015` | `ca-app-pub-8366452176995091/6352008391` | `ca-app-pub-8366452176995091/5358490922` |
 | iPhone | `ca-app-pub-8366452176995091~8615209659` | `ca-app-pub-8366452176995091/5968865013` | `ca-app-pub-8366452176995091/3718106192` |
 
+- European consent message "Agla Number consent" (2026-12-30): published for both apps, English, policy link `https://tn07.dev/privacy/#agla-number`, "Do not consent" on in every listed
+  country, close button off, no IDFA explainer. Not yet seen on a phone.
 - The owner approved the real ids on 2026-12-29. Release builds use them (`app.json`, `src/ads.ts`); development builds use Google's test units.
   For a phone, use the `aglanumber-apk` artifact of the `build-android` workflow: test ad units and a test crash row (owner, 2026-12-29: test ads only on the M30s).
 - **Builds:** GitHub Actions, started by hand: `build-android` and `build-ios`, copied from Nautanki. Firebase project `teejayproject`, both apps named Agla Number; the config files are the
@@ -70,7 +72,7 @@ Updated 2026-12-29. Read this first when you pick the release up again.
     but says the package name was not found; Google can take up to 36 hours. Press "Check again" on the Play app page after that.
   - App Store side of RevenueCat (2026-12-30): app `appb44c8c8dbc`, in-app purchase key `9AR2X9H4QH` (shared with Radix and Nautanki, "Valid credentials"), product `proddf5b0b39dc`,
     attached to `no_ads` and to the `default` offering. The public iPhone key is in `app.json`, so the offer is on for iPhone.
-  - The Play product `aglanumber_remove_ads` (2026-12-30): saved as a draft with purchase option `buy` (backwards compatible), all prices below read back exactly. Press Activate before the first test purchase.
+  - The Play product `aglanumber_remove_ads` (2026-12-30): purchase option `buy` (backwards compatible), all prices below read back exactly. **Active since 2026-12-30** (174 countries).
     Play's bulk price tool adds tax and rounds: use it only for the base price, then edit each country in its own row.
   - Privacy page: branch `privacy/agla-number-remove-ads` of tejasnafde.github.io (purchase, crash reports, usage events). The owner merges it, before the release.
   - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
@@ -89,7 +91,9 @@ Then:
 - iPad check by hand: `docs/ipad-hand-check.md` (there is no iPhone to test on).
 - Join game (QR code and typed code) comes in the first update after this release, not in it (owner, 2026-12-30).
 - The repository is public (`tejasnafde/agla-number`): run gitleaks before every push; logs and artifacts are public too.
-- **Internal release 1 (1.0.0) is a draft** in Play (2026-12-30): commit `2e7b5ae`, version code 1, signed on the Mac, `greenlight playscan` clean, not rolled out. Its Licences page lacks the newest packages;
+- **Internal release 1 (1.0.0) is out to internal testers only** (Play, 2026-12-30 10:17, "Not reviewed"): commit `2e7b5ae`, version code 1, tester list `Core` (the owner's own
+  two addresses). Production, closed and open testing hold no release, and nothing was sent for review. It shows REAL ads: never tap one. The phone check uses the test APK; remove that
+  APK before an install from Play, the signatures differ. Its Licences page lacks the newest packages;
   the next build (version code 2) has them. Files over 50 MB: Playwright refuses them over CDP, use `DOM.setFileInputFiles` with the local path.
 - **iPhone comes out together with Android** (owner, 2026-12-29). Build with a copy of Nautanki's iPhone workflow; the signing files go only in a `release` environment, `main` only,
   with the owner's approval on each run. All answers are ready in `app-store-answers.md`; App Privacy goes out with the telemetry. Review contact and notes are in the draft.
