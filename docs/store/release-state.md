@@ -23,6 +23,9 @@ Updated 2026-12-30. Read this first when you pick the release up again.
   repository secrets `GOOGLE_SERVICES_JSON_B64` and `GOOGLE_SERVICE_INFO_PLIST_B64`. The `release` environment (main only, the owner approves each run, admins cannot skip it) holds the
   six signing secrets (2026-12-30), copied from Nautanki's setup. App Store profile "Agla Number App Store" `6C9RD3XJXC`, valid to 2027-10-04, certificate `R3KKBS2H3G`.
   Signed iPhone run: `gh workflow run build-ios.yml -f upload=true`, then the owner approves it. The build shows REAL ads: never tap one.
+- **iPhone build 1 (1.0.0) is in TestFlight** (2026-12-30): commit `fe14cbd`, run 52699475796, approved by the owner. Apple: `VALID`, ready for internal testing, expires 2027-03-30.
+  No test group yet, so nobody can install it; not sent to beta review or store review. The next upload needs a higher `buildNumber`.
+  Apple's warning 90725: from April 2027 uploads need the iOS 27 SDK (Xcode 27); this build used 26.5.
 - `react-native-purchases` is pinned to 11.1.1: the 12.x line needs a pod that is not on CocoaPods (Nautanki, 2026-12-30).
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
   `8A:F8:3A:57:68:F4:35:26:43:56:74:AD:7A:5A:EE:76:36:35:B1:16:FD:B2:B2:EE:2C:F5:9C:B9:81:79:0D:40`.
