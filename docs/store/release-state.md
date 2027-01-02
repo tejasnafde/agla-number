@@ -24,7 +24,8 @@ Updated 2026-12-30. Read this first when you pick the release up again.
   six signing secrets (2026-12-30), copied from Nautanki's setup. App Store profile "Agla Number App Store" `6C9RD3XJXC`, valid to 2027-10-04, certificate `R3KKBS2H3G`.
   Signed iPhone run: `gh workflow run build-ios.yml -f upload=true`, then the owner approves it. The build shows REAL ads: never tap one.
 - **iPhone build 1 (1.0.0) is in TestFlight** (2026-12-30): commit `fe14cbd`, run 52699475796, approved by the owner. Apple: `VALID`, ready for internal testing, expires 2027-03-30.
-  No test group yet, so nobody can install it; not sent to beta review or store review. The next upload needs a higher `buildNumber`.
+  Attached to version 1.0.0 (2027-01-02, read back). The coordinating chat made the outside group "Agla Number testers"; Apple approved the beta review. Not sent to store review.
+  The next upload needs a higher `buildNumber`.
   Apple's warning 90725: from April 2027 uploads need the iOS 27 SDK (Xcode 27); this build used 26.5.
 - `react-native-purchases` is pinned to 11.1.1: the 12.x line needs a pod that is not on CocoaPods (Nautanki, 2026-12-30).
 - Upload key: Secret Manager `TN07_ANDROID_UPLOAD_KEYSTORES`, key `tambola`; `scripts/sign-aab.sh` reads it. Certificate SHA-256
@@ -66,7 +67,8 @@ There is no list of past games in the app: the board and the results are the onl
   `src/logic.ts`; rows in Settings and a link on the results. Hidden until the store gives a price.
 - RevenueCat (free plan): project `e2a6bc56`, Play app `app33c649294f`, entitlement `no_ads`, product `aglanumber_remove_ads` (non-consumable),
   offering `default` with the lifetime package. The public Android key is in `app.json`.
-- App Store Connect: product `6853766831`, English and Hindi, base country United States. Draft: a review screenshot is missing.
+- App Store Connect: product `6853766831`, English and Hindi, base country United States. Review screenshot `iap-review.png` uploaded 2027-01-02 (the real Settings screen on the M30s,
+  without the Android bars and the ad). Apple still says `MISSING_METADATA`: no countries are set for the purchase.
 - **Prices (approved by the owner, 2026-12-30).** No launch discount. The app shows only the store's own price text; never write a price in code, listing text or screenshots.
 
 | Country | App Store (saved and read back 2026-12-30) | Google Play (saved and read back 2026-12-30) |
@@ -84,13 +86,14 @@ There is no list of past games in the app: the board and the results are the onl
 - Data safety (saved, not sent) and `data-safety.csv`: purchase history, collected, optional, app functionality. Use the same for App Privacy.
 - Not done:
   - Google key for RevenueCat: the shared key is uploaded and saved (2026-12-29; INFRA.md, "One RevenueCat Play key for the ad apps"). RevenueCat reads the product catalog
-    but says the package name was not found; Google can take up to 36 hours. Press "Check again" on the Play app page after that.
+    and says "Valid credentials" (rechecked 2027-01-02).
   - App Store side of RevenueCat (2026-12-30): app `appb44c8c8dbc`, in-app purchase key `9AR2X9H4QH` (shared with Radix and Nautanki, "Valid credentials"), product `proddf5b0b39dc`,
     attached to `no_ads` and to the `default` offering. The public iPhone key is in `app.json`, so the offer is on for iPhone.
   - The Play product `aglanumber_remove_ads` (2026-12-30): purchase option `buy` (backwards compatible), all prices below read back exactly. **Active since 2026-12-30** (174 countries).
     Play's bulk price tool adds tax and rounds: use it only for the base price, then edit each country in its own row.
   - Privacy page: branch `privacy/agla-number-remove-ads` of tejasnafde.github.io (purchase, crash reports, usage events). The owner merges it, before the release.
-  - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track.
+  - Run `scripts/licences.cjs` again (new packages). A real purchase and a restore on a phone, from the internal track:
+    tried 2027-01-02 and stopped before the uninstall, because the licence tester's Google account is not on the M30s.
   - Content rating form: the in-app purchases answer is Yes (the owner fills it in).
 
 ## Not done

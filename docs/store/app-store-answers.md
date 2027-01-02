@@ -33,7 +33,7 @@ Every question "None" or "No", except:
 | Question | Proposed | Why |
 |---|---|---|
 | Advertising | Yes | Banner and one full-screen ad |
-| Simulated gambling | **Owner decides** | Tambola is a numbers game of chance. The app has no stakes, no coins, no prizes and no betting. "None" fits the app; a reviewer may see bingo as simulated gambling. A yes raises the age rating. Give the same answer as on the Play form |
+| Simulated gambling | **Owner decides** | Tambola is a numbers game of chance. The app has no stakes, no coins, no prizes and no betting. Apple's definition is "betting or wagering without real money", so "None" fits the app ("Infrequent" gives 13+, and 18+ in Australia); a reviewer may see bingo as simulated gambling. A yes raises the age rating. Give the same answer as on the Play form |
 | Gambling, contests, loot boxes | No | No money, no prize from us, nothing random to buy |
 | User-generated content, messaging, social media | No | Names stay on the phone; pictures leave through the system share sheet |
 | Unrestricted web access | No | Links open the browser |
@@ -44,7 +44,8 @@ Made for Kids: No.
 
 - **Content rights:** no third-party content. The drawings are ours, the voices are generated (licence in `voice/README.md`), and the fonts are under the SIL Open Font License.
 - **Encryption:** only the system's HTTPS, already answered in `app.json` (`usesNonExemptEncryption: false`).
-- **Countries (proposal):** all except China mainland (a game needs a licence number there). Check App Store Connect for extra questions on South Korea and Vietnam.
+- **Countries (proposal, checked 2027-01-02):** 173 of 175: all except China mainland and Vietnam, where Apple says games need a local licence. South Korea needs a rating number only for a KR-19 rating,
+  the Casino category or frequent simulated gambling, so not with our answers. Set the same countries on the app and on the purchase: neither is set yet.
 - **Price:** free. Remove ads: prices in `release-state.md`, saved in the draft.
 - **Release:** manual, so the owner picks the moment and both stores can open together.
 - **Review contact and notes:** in the draft. The contact is in INFRA.md; do not copy the phone number here, this repository is public.
@@ -59,5 +60,5 @@ Made for Kids: No.
 
 ## Still open for iPhone
 
-1. A screenshot of the Remove ads row, for the purchase's own review.
+1. Countries for the purchase, and adding it to version 1.0.0 when the version goes to review. Its review screenshot is up (2027-01-02, `iap-review.png`).
 2. The check on the iPad: `docs/ipad-hand-check.md`.
