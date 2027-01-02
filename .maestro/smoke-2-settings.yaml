@@ -1,0 +1,105 @@
+# A ticket by code, settings, ticket sum, licences. Run by .github/workflows/smoke-ios.yml, which starts the app first. Text is a whole-string regex.
+appId: app.tn07.aglanumber
+---
+- extendedWaitUntil:
+    visible: "I have a ticket code"
+    timeout: 240000
+- tapOn:
+    text: "I have a ticket code"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Your ticket code|MANGO 51 B"
+    timeout: 240000
+- tapOn:
+    text: "Your ticket code|MANGO 51 B"
+    waitToSettleTimeoutMs: 500
+- inputText: "MANGO 51 B"
+- extendedWaitUntil:
+    visible: "Get my ticket"
+    timeout: 240000
+- tapOn:
+    text: "Get my ticket"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "My ticket"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-code
+- extendedWaitUntil:
+    visible: "Back"
+    timeout: 240000
+- tapOn:
+    text: "Back"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 240000
+- tapOn:
+    text: "Settings"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 2-settings
+- scrollUntilVisible:
+    element: "Licences"
+    direction: DOWN
+    timeout: 240000
+    visibilityPercentage: 60
+- scrollUntilVisible:
+    element: "Agla Number 1.0.0.*"
+    direction: DOWN
+    timeout: 240000
+    visibilityPercentage: 60
+- longPressOn: "Agla Number 1.0.0.*"
+- extendedWaitUntil:
+    visible: ".*tickets OK 2fa90b77"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 3-sum
+- extendedWaitUntil:
+    visible: "Licences"
+    timeout: 240000
+- tapOn:
+    text: "Licences"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 4-licences
+- extendedWaitUntil:
+    visible: "Back"
+    timeout: 240000
+- tapOn:
+    text: "Back"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "हिन्दी"
+    timeout: 240000
+- tapOn:
+    text: "हिन्दी"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "सेटिंग"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 5-hindi
+- extendedWaitUntil:
+    visible: "English"
+    timeout: 240000
+- tapOn:
+    text: "English"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Menus in"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Back"
+    timeout: 240000
+- tapOn:
+    text: "Back"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Start a game"
+    timeout: 240000

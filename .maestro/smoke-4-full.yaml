@@ -1,0 +1,80 @@
+# The game is still there after a force-stop; all 90 numbers; a full house; results; the ad. Run by .github/workflows/smoke-ios.yml, which starts the app first. Text is a whole-string regex.
+appId: app.tn07.aglanumber
+---
+- extendedWaitUntil:
+    visible: "Welcome back"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-resumed
+- extendedWaitUntil:
+    visible: "Carry on"
+    timeout: 240000
+- tapOn:
+    text: "Carry on"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "All done.*"
+    timeout: 2400000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 2-all-done
+- extendedWaitUntil:
+    visible: "Claim"
+    timeout: 240000
+- tapOn:
+    text: "Claim"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Full house.*"
+    timeout: 240000
+- tapOn:
+    text: "Full house.*"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Mina"
+    timeout: 240000
+- tapOn:
+    text: "Mina"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Yes, it's a win"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 3-win-check
+- extendedWaitUntil:
+    visible: "Allow it|Celebrate"
+    timeout: 240000
+- tapOn:
+    text: "Allow it|Celebrate"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Full house!"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 4-win
+- extendedWaitUntil:
+    visible: "See the winners"
+    timeout: 240000
+- tapOn:
+    text: "See the winners"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Game over"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 5-results
+- extendedWaitUntil:
+    visible: "Done"
+    timeout: 240000
+- tapOn:
+    text: "Done"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 8000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 6-after-done

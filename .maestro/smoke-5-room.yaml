@@ -1,0 +1,51 @@
+# The sideways room view. Last, because Maestro can stall when the screen turns. Run by .github/workflows/smoke-ios.yml.
+appId: app.tn07.aglanumber
+---
+- extendedWaitUntil:
+    visible: "Start a game"
+    timeout: 240000
+- tapOn:
+    text: "Start a game"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Open the bag"
+    timeout: 240000
+- tapOn:
+    text: "Open the bag"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "First number"
+    timeout: 240000
+- tapOn:
+    text: "First number"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "[1-9][0-9]? .*of 90 called"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Menu"
+    timeout: 240000
+- tapOn:
+    text: "Menu"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Room view.*"
+    timeout: 240000
+- tapOn:
+    text: "Room view.*"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-room
+- extendedWaitUntil:
+    visible: "Turn back"
+    timeout: 240000
+- tapOn:
+    text: "Turn back"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Board"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 2-upright

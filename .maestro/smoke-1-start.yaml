@@ -1,0 +1,94 @@
+# First run, tickets, ticket code, settings. Run by .github/workflows/smoke-ios.yml, which starts the app first. Text is a whole-string regex.
+appId: app.tn07.aglanumber
+---
+- extendedWaitUntil:
+    visible: "Tambola night, called by this phone"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-first
+- extendedWaitUntil:
+    visible: "Yes, let's play"
+    timeout: 240000
+- tapOn:
+    text: "Yes, let's play"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Start a game"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 2-home
+- extendedWaitUntil:
+    visible: "Make tickets"
+    timeout: 240000
+- tapOn:
+    text: "Make tickets"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "No tickets yet"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Player's name"
+    timeout: 240000
+- tapOn:
+    text: "Player's name"
+    waitToSettleTimeoutMs: 500
+- inputText: "Mina"
+- extendedWaitUntil:
+    visible: "Add"
+    timeout: 240000
+- tapOn:
+    text: "Add"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Mina, .*"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Player's name"
+    timeout: 240000
+- tapOn:
+    text: "Player's name"
+    waitToSettleTimeoutMs: 500
+- inputText: "Kabir"
+- extendedWaitUntil:
+    visible: "Add"
+    timeout: 240000
+- tapOn:
+    text: "Add"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Kabir, .*"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 3-tickets
+- extendedWaitUntil:
+    visible: "Mina, .*"
+    timeout: 240000
+- tapOn:
+    text: "Mina, .*"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Share as a picture"
+    timeout: 240000
+- tapOn:
+    text: "Share as a picture"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "This picture is sent"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 4-picture
+- extendedWaitUntil:
+    visible: "Share picture"
+    timeout: 240000
+- tapOn:
+    text: "Share picture"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 8000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 5-share-sheet

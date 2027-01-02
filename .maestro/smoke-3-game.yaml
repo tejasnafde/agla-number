@@ -1,0 +1,126 @@
+# A game that calls by itself, the board, claims. Run by .github/workflows/smoke-ios.yml, which starts the app first. Text is a whole-string regex.
+appId: app.tn07.aglanumber
+---
+- extendedWaitUntil:
+    visible: "Start a game"
+    timeout: 240000
+- tapOn:
+    text: "Start a game"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Tonight's game"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "It goes by itself"
+    timeout: 240000
+- tapOn:
+    text: "It goes by itself"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: ".*Quick.*"
+    timeout: 240000
+- tapOn:
+    text: ".*Quick.*"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 1-setup
+- extendedWaitUntil:
+    visible: "Open the bag"
+    timeout: 240000
+- tapOn:
+    text: "Open the bag"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "First number"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 2-bag
+- extendedWaitUntil:
+    visible: "First number"
+    timeout: 240000
+- tapOn:
+    text: "First number"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "([6-9]|[1-9][0-9]) .*of 90 called"
+    timeout: 2400000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 3-calling
+- extendedWaitUntil:
+    visible: "Board"
+    timeout: 240000
+- tapOn:
+    text: "Board"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 4-board
+- extendedWaitUntil:
+    visible: "Number"
+    timeout: 240000
+- tapOn:
+    text: "Number"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Claim"
+    timeout: 240000
+- tapOn:
+    text: "Claim"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "What did they shout."
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 5-claim
+- extendedWaitUntil:
+    visible: "Top line.*"
+    timeout: 240000
+- tapOn:
+    text: "Top line.*"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Whose ticket is it."
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Paper ticket"
+    timeout: 240000
+- tapOn:
+    text: "Paper ticket"
+    waitToSettleTimeoutMs: 500
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 6-paper
+- extendedWaitUntil:
+    visible: "Not yet"
+    timeout: 240000
+- tapOn:
+    text: "Not yet"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Claim"
+    timeout: 240000
+- tapOn:
+    text: "Claim"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Top line.*"
+    timeout: 240000
+- tapOn:
+    text: "Top line.*"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Mina"
+    timeout: 240000
+- tapOn:
+    text: "Mina"
+    waitToSettleTimeoutMs: 500
+- extendedWaitUntil:
+    visible: "Not yet|Yes, it's a win"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 7-check
